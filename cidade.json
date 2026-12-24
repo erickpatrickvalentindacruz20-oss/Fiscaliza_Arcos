@@ -1,6 +1,6 @@
 {
   "nome_site": "Fiscaliza Arcos",
-  "subtitulo": "Raio-X independente da Câmara Municipal de Arcos-MG. Dados públicos lidos todos os dias direto do SAPL oficial.",
+  "subtitulo": "Raio-X independente da Câmara Municipal de Arcos-MG. O que cada vereador propôs e fiscalizou desde a posse, atualizado todo dia direto do SAPL.",
   "cidade": "Arcos",
   "estado": "MG",
   "sapl_url": "https://sapl.arcos.mg.leg.br",
@@ -12,7 +12,7 @@
   "horario_reunioes": "Quatro primeiras segundas-feiras do mês, às 18h",
   "data_inicio_mandato": "2025-01-01",
   "numero_vereadores": 9,
-  "salario_mensal_estimado": 5964.40,
+  "salario_mensal_estimado": 5964.4,
   "historico_subsidio": [
     {
       "inicio": "2025-01-01",
@@ -23,11 +23,11 @@
     {
       "inicio": "2026-01-01",
       "fim": "2099-12-31",
-      "valor_mensal": 5964.40,
+      "valor_mensal": 5964.4,
       "fonte": "Resolução nº 916/2026 (+3,9%)"
     }
   ],
-  "fonte_salario": "R$ 5.740,52 em 2025 (Resolução nº 901/2023) e R$ 5.964,40 em 2026 (Resolução nº 916/2026, +3,9%). Estimativa bruta sem descontos ou extras.",
-  "aviso_legal": "Projeto cidadão e independente, sem vínculo com a Câmara Municipal de Arcos, Prefeitura, partidos políticos ou Interlegis. Todos os números e documentos exibidos são públicos e vêm diretamente do sistema oficial (SAPL).",
+  "fonte_salario": "R$ 5.740,52/mês em 2025 (Resolução nº 901/2023) e R$ 5.964,40/mês em 2026 (Resolução nº 916/2026, +3,9%). Estimativa bruta proporcional ao tempo desde a posse, sem 13º, descontos ou diárias.",
+  "aviso_legal": "Fiscaliza Arcos é um projeto cidadão e independente, mantido por morador, sem vínculo com a Câmara Municipal de Arcos, Prefeitura, partidos políticos ou Interlegis. Todos os dados são públicos e extraídos automaticamente do SAPL oficial.",
   "pausa_entre_requisicoes_seg": 0.8
 }

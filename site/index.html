@@ -4,460 +4,1767 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fiscaliza Arcos — Transparência da Câmara Municipal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #ffffff;
+      --surface: #f8fafc;
       --card: #ffffff;
       --ink: #0f172a;
-      --muted: #475569;
+      --muted: #64748b;
+      --muted-strong: #475569;
       --line: #e2e8f0;
-      --yellow: #facc15;
-      --yellow-ink: #111827;
-      --dark: #0b0f19;
+      --line-strong: #cbd5e1;
+      --dark: #0b1220;
+      --brand: #0f766e;
+      --brand-soft: #f0fdfa;
+      --accent: #dc2626;
       --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --amber: #d97706;
+      --amber-bg: #fff7ed;
       --pink: #db2777;
+      --pink-bg: #fdf2f8;
       --green: #059669;
-      --red: #dc2626;
-      --gray: #64748b;
+      --green-bg: #ecfdf5;
+      --slate: #64748b;
+      --slate-bg: #f1f5f9;
+      --radius: 18px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--ink);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; }
-    .topbar {
-      background: var(--yellow);
-      color: var(--yellow-ink);
-      padding: 20px 16px 28px;
-      border-bottom: 3px solid var(--dark);
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
-    .container { max-width: 980px; margin: 0 auto; }
-    .badge-live {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: #fff; border: 1.5px solid var(--dark);
-      padding: 5px 12px; border-radius: 999px;
-      font-size: 12px; font-weight: 700;
+
+    /* NAV / HERO */
+    .hero {
+      padding: 28px 0 40px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 55%);
     }
-    .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--red); display: inline-block;
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    h1 {
-      font-size: clamp(2rem, 6vw, 3.2rem);
-      line-height: 1.05;
-      margin: 14px 0 8px;
-      letter-spacing: -0.03em;
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted-strong);
+      box-shadow: var(--shadow-sm);
     }
-    .subtitle { font-size: 1.02rem; max-width: 680px; margin: 0; font-weight: 500; }
-    main { padding: 20px 16px 64px; }
-    .grid { display: grid; gap: 16px; }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-    .card {
-      background: var(--card);
-      border: 1.5px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
     }
-    .card-dark {
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--muted-strong);
+    }
+    .nav-links a:hover { color: var(--brand); }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
       background: var(--dark);
-      color: #f8fafc;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .brand-title span { color: var(--brand); }
+    .brand-uf {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid #99f6e4;
+      padding: 2px 8px;
+      border-radius: 6px;
+      vertical-align: middle;
+      margin-left: 8px;
+      letter-spacing: 0.04em;
+    }
+    .hero-sub {
+      max-width: 660px;
+      font-size: 1.05rem;
+      color: var(--muted-strong);
+      margin: 0 0 24px;
+    }
+    .hero-sub strong { color: var(--ink); }
+
+    /* SALARY COUNTER CARD */
+    .counter-card {
+      background: var(--dark);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px 26px;
+      max-width: 680px;
+      box-shadow: 0 14px 36px rgba(11, 18, 32, 0.16);
+      margin-bottom: 16px;
+    }
+    .counter-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #5eead4;
+      margin-bottom: 8px;
+    }
+    .counter-value {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .counter-note {
+      font-size: 0.82rem;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+
+    /* TOP KPI STRIP */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      max-width: 680px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .kpi-card:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+    .kpi-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-lbl {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .hero-footnote {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 14px;
+    }
+
+    /* SECTIONS */
+    section.block {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+    .block-title {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+      line-height: 1.15;
+    }
+    .block-desc {
+      color: var(--muted-strong);
+      font-size: 0.98rem;
+      max-width: 680px;
+      margin: 0 0 22px;
+    }
+
+    /* SEARCH & BAIRRO EXPLORER */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 15px 44px 15px 46px;
+      border-radius: 14px;
+      border: 1.5px solid var(--ink);
+      font-size: 1rem;
+      font-family: inherit;
+      background: #ffffff;
+      outline: none;
+      transition: box-shadow 0.15s ease;
+    }
+    .search-input:focus { box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.16); }
+    .search-clear {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--slate-bg);
+      color: var(--muted-strong);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      font-weight: 700;
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip:hover { border-color: var(--ink); }
+    .chip.active {
+      background: var(--dark);
+      color: #ffffff;
       border-color: var(--dark);
     }
-    .counter-label { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
-    .counter-value { font-size: clamp(1.9rem, 5.5vw, 2.8rem); font-weight: 800; color: var(--yellow); letter-spacing: -0.02em; }
-    .counter-note { font-size: 0.82rem; color: #94a3b8; margin-top: 6px; }
-    .kpi { border-radius: 14px; background: #f1f5f9; padding: 14px; }
-    .kpi strong { display: block; font-size: 1.7rem; line-height: 1.1; }
-    .kpi span { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
-    .c-blue strong { color: var(--blue); }
-    .c-red strong { color: var(--red); }
-    .c-pink strong { color: var(--pink); }
-    .c-green strong { color: var(--green); }
-    .section-title { font-size: 1.35rem; margin: 28px 0 12px; letter-spacing: -0.02em; }
-    .search-box {
-      width: 100%; padding: 14px 16px; border-radius: 12px;
-      border: 2px solid var(--dark); font-size: 1rem; outline: none;
+
+    /* EXPLORER PANEL */
+    .explorer-panel {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 26px;
     }
-    .search-box:focus { box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45); }
+    .explorer-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .big-count {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      color: var(--brand);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .big-count-lbl {
+      font-size: 0.98rem;
+      color: var(--muted-strong);
+    }
+    .explorer-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+    }
+    .col-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+    .rank-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .rank-row:hover .rank-name { color: var(--brand); }
+    .mini-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--slate-bg);
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted-strong);
+      border: 1px solid var(--line);
+    }
+    .rank-body { flex: 1; min-width: 0; }
+    .rank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 0.88rem;
+    }
+    .rank-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rank-party { color: var(--muted); font-weight: 500; font-size: 0.78rem; }
+    .rank-num { font-weight: 800; font-variant-numeric: tabular-nums; }
+    .rank-bar-bg {
+      height: 6px;
+      background: var(--slate-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .rank-bar-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 999px;
+    }
+
+    .topic-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .topic-row:hover { background: var(--surface); }
+    .topic-left { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; font-weight: 600; }
+    .topic-ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--blue-bg);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .topic-cnt { font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    /* PROPOSTA CARDS */
+    .subhead-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 24px 0 12px;
+    }
+    .proposta-list { display: grid; gap: 10px; }
+    .prop-card {
+      display: flex;
+      gap: 14px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      transition: border-color 0.15s ease;
+    }
+    .prop-card:hover { border-color: var(--line-strong); }
+    .prop-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .prop-body { flex: 1; min-width: 0; }
+    .prop-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+    .prop-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .pill-tag {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.74rem;
+    }
+    .prop-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+    }
+    .prop-authors {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .ext-link {
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .ext-link:hover { text-decoration: underline; }
+
+    .btn-dark-wide {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: var(--dark);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 14px;
+    }
+    .btn-dark-wide:hover { background: #1e293b; }
+
+    /* RECURRING PROBLEMS */
+    .repeat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .repeat-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .repeat-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .repeat-num {
+      text-align: center;
+      min-width: 52px;
+    }
+    .repeat-num strong {
+      display: block;
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .repeat-num span {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+    .repeat-street {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin: 0 0 3px;
+    }
+    .repeat-hood {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .repeat-meta {
+      font-size: 0.8rem;
+      color: var(--muted-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .repeat-cta {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.84rem;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+    .repeat-cta:hover { text-decoration: underline; }
+    .caveat-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* CATEGORY CARDS */
     .prop-bar {
-      display: flex; height: 28px; border-radius: 10px; overflow: hidden;
-      background: #e2e8f0; margin: 12px 0 16px; gap: 3px;
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--slate-bg);
+      gap: 2px;
+      margin-bottom: 20px;
     }
-    .seg { height: 100%; transition: width 0.3s ease; }
-    .legend { display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 0.92rem; }
-    .legend-item { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
-    .swatch { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
-    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-    .pill {
-      padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line);
-      background: #fff; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
     }
-    .pill.active { background: var(--dark); color: #fff; border-color: var(--dark); }
-    .proposta-item {
-      border-top: 1px solid var(--line); padding: 14px 0;
+    .cat-card {
+      border-radius: 18px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .proposta-item:first-child { border-top: none; }
-    .tag {
-      display: inline-block; font-size: 0.72rem; font-weight: 800;
-      padding: 3px 8px; border-radius: 6px; color: #fff; text-transform: uppercase;
-      margin-right: 6px;
+    .cat-card:hover { transform: translateY(-3px); }
+    .cat-head { display: flex; align-items: center; gap: 12px; }
+    .cat-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: var(--shadow-sm);
     }
-    .t-pedidos_bairros { background: var(--blue); }
-    .t-perguntas_cobrancas { background: var(--red); }
-    .t-propostas_lei { background: var(--green); }
-    .t-homenagens { background: var(--pink); }
-    .t-outros { background: var(--gray); }
-    .v-card { display: flex; flex-direction: column; gap: 10px; }
-    .v-head { display: flex; align-items: center; gap: 12px; }
-    .v-avatar {
-      width: 56px; height: 56px; border-radius: 14px; object-fit: cover;
-      background: #e2e8f0; flex-shrink: 0; border: 1.5px solid var(--line);
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 800; color: var(--muted);
+    .cat-num {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
     }
-    .v-name { font-weight: 800; font-size: 1.05rem; margin: 0; }
-    .v-party { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
-    .strip { display: flex; flex-wrap: wrap; gap: 3px; }
-    .tick { width: 7px; height: 18px; border-radius: 3px; }
-    .tick.ok { background: var(--ink); }
-    .tick.no { background: var(--red); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
-      border: 1.5px solid var(--dark); background: var(--yellow); color: var(--dark);
-      text-decoration: none; cursor: pointer;
+    .cat-name { font-size: 0.94rem; font-weight: 800; margin: 4px 0 0; }
+    .cat-desc { font-size: 0.84rem; color: var(--muted-strong); margin: 0; }
+    .cat-link { font-size: 0.84rem; font-weight: 700; }
+
+    /* VEREADORES CRACHAS */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
     }
-    .btn-outline { background: #fff; color: var(--dark); }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    .field-lbl {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted-strong);
+      margin-bottom: 6px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      background: #fff; max-width: 560px; width: 100%; border-radius: 18px;
-      padding: 22px; border: 2px solid var(--dark); max-height: 90vh; overflow-y: auto;
+    .ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
     }
-    textarea.tpl {
-      width: 100%; min-height: 110px; padding: 10px; border-radius: 10px;
-      border: 1.5px solid var(--line); font-family: inherit; font-size: 0.9rem; margin: 8px 0;
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
     }
-    .empty-state {
-      text-align: center; padding: 28px 16px; color: var(--muted);
+    .badge-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
     }
+    .badge-top {
+      padding: 18px 18px 16px;
+      position: relative;
+    }
+    .lanyard-slot {
+      width: 44px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      margin: 0 auto 14px;
+    }
+    .badge-id {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .badge-photo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+      background: #e2e8f0;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: var(--muted-strong);
+      flex-shrink: 0;
+    }
+    .badge-name {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .badge-full {
+      font-size: 0.78rem;
+      color: var(--muted-strong);
+      margin-top: 3px;
+    }
+    .party-tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      background: var(--dark);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .badge-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .att-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .ring-wrap {
+      width: 58px;
+      height: 58px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .ring-txt {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .att-info strong { display: block; font-size: 0.9rem; }
+    .att-info span { font-size: 0.8rem; color: var(--muted); }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .mini-box {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .mini-box strong { display: block; font-size: 0.98rem; font-weight: 800; }
+    .mini-box span { font-size: 0.75rem; color: var(--muted); }
+    .v-cat-list { display: grid; gap: 6px; }
+    .v-cat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 0.86rem;
+      color: var(--ink);
+      text-align: left;
+    }
+    .v-cat-btn:hover { background: var(--surface); }
+    .dot-sq { width: 9px; height: 9px; border-radius: 3px; display: inline-block; margin-right: 8px; }
+    .badge-actions {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .btn-cobrar {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-cobrar:hover { background: #115e59; }
+
+    /* METHODOLOGY */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .method-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .method-card h3 { margin: 0 0 8px; font-size: 0.96rem; }
+    .method-card p { margin: 0; font-size: 0.86rem; color: var(--muted-strong); }
+    .method-card a { color: var(--blue); text-decoration: underline; }
+
+    /* FOOTER */
     footer {
-      border-top: 1px solid var(--line); padding: 24px 16px; font-size: 0.85rem; color: var(--muted);
-      background: #fff;
+      padding: 32px 0 48px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 88vh;
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    }
+    .modal-head {
+      padding: 20px 22px 14px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-head h3 { margin: 0; font-size: 1.2rem; font-weight: 800; }
+    .modal-sub { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line-strong);
+      background: #ffffff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .modal-tabs {
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+    }
+    .modal-body {
+      padding: 18px 22px 24px;
+      overflow-y: auto;
+      display: grid;
+      gap: 12px;
+    }
+    textarea.tpl-box {
+      width: 100%;
+      min-height: 130px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      font-family: inherit;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-outline {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container">
-      <div class="badge-live"><span class="dot"></span> <span id="status-live">Carregando dados oficiais...</span></div>
-      <h1 id="site-title">Fiscaliza Arcos</h1>
-      <p class="subtitle" id="site-subtitle">Raio-X da Câmara Municipal de Arcos-MG. Dados públicos lidos todo dia direto do SAPL oficial.</p>
-    </div>
-  </header>
 
-  <main class="container">
-    <section class="grid">
-      <div class="card card-dark">
-        <div class="counter-label">Subsídio estimado dos vereadores desde a posse</div>
-        <div class="counter-value" id="salary-counter">Aguardando valor oficial</div>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div class="live-pill">
+          <span class="live-dot"></span>
+          <span id="status-live">Carregando dados oficiais...</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#bairros">Bairros</a>
+          <a href="#repetidos">Problemas que voltam</a>
+          <a href="#trabalho">Homenagem ou trabalho</a>
+          <a href="#vereadores">Vereadores</a>
+          <a href="#transparencia">Como cobrar</a>
+        </nav>
+      </div>
+
+      <div class="brand-lockup">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+            <path d="M11 8v6"></path>
+            <path d="M8 11h6"></path>
+          </svg>
+        </div>
+        <h1 class="brand-title">FISCALIZA <span>ARCOS</span><span class="brand-uf">MG</span></h1>
+      </div>
+
+      <p class="hero-sub">
+        <strong>Raio-X independente de Arcos-MG.</strong> O que cada vereador propôs, cobrou e votou desde a posse, atualizado todos os dias direto do sistema oficial da Câmara.
+      </p>
+
+      <div class="counter-card">
+        <div class="counter-eyebrow" id="counter-eyebrow">Subsídio estimado dos 9 vereadores desde a posse</div>
+        <div class="counter-value" id="salary-counter">Carregando...</div>
         <div class="counter-note" id="salary-note"></div>
       </div>
 
-      <div class="grid grid-4">
-        <div class="kpi"><strong id="kpi-total">0</strong><span>propostas no mandato</span></div>
-        <div class="kpi c-blue"><strong id="kpi-bairros">0</strong><span>pedidos nos bairros</span></div>
-        <div class="kpi c-red"><strong id="kpi-cobrancas">0</strong><span>perguntas e cobranças</span></div>
-        <div class="kpi c-pink"><strong id="kpi-homenagens">0</strong><span>homenagens</span></div>
+      <div class="kpi-row">
+        <div class="kpi-card" onclick="scrollToEl('#bairros')">
+          <div class="kpi-num" id="kpi-total">0</div>
+          <div class="kpi-lbl">propostas até agora</div>
+        </div>
+        <div class="kpi-card" onclick="abrirModalCategoria('pedidos_bairros')">
+          <div class="kpi-num" id="kpi-bairros" style="color:var(--blue)">0</div>
+          <div class="kpi-lbl">pedidos nos bairros</div>
+        </div>
+        <div class="kpi-card" onclick="abrirModalCategoria('perguntas_cobrancas')">
+          <div class="kpi-num" id="kpi-cobrancas" style="color:var(--amber)">0</div>
+          <div class="kpi-lbl">perguntas e cobranças</div>
+        </div>
+        <div class="kpi-card" onclick="abrirModalCategoria('homenagens')">
+          <div class="kpi-num" id="kpi-homenagens" style="color:var(--pink)">0</div>
+          <div class="kpi-lbl">homenagens até agora</div>
+        </div>
       </div>
-    </section>
 
-    <h2 class="section-title">Homenagem ou trabalho?</h2>
-    <section class="card">
-      <p style="margin-top:0;color:var(--muted);font-size:0.94rem;">Separação automática das propostas de vereadores entre títulos/moções e pedidos ou projetos que impactam a vida na cidade.</p>
+      <div class="hero-footnote" id="hero-footnote"></div>
+    </div>
+  </header>
+
+  <!-- 1. BUSCA POR BAIRRO / RUA -->
+  <section class="block" id="bairros">
+    <div class="container">
+      <div class="eyebrow">Comece por aqui</div>
+      <h2 class="block-title">O que pediram pelo seu bairro?</h2>
+      <p class="block-desc">Digite o bairro, a rua ou um assunto (ex.: buraco, iluminação, saúde). Sem nada digitado, você vê a cidade inteira.</p>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="text" id="search-input" class="search-input" placeholder="Digite seu bairro, sua rua ou um problema..." />
+        <button class="search-clear" id="search-clear" title="Limpar busca">×</button>
+      </div>
+
+      <div class="chip-row" id="bairro-chips"></div>
+
+      <div class="explorer-panel">
+        <div class="explorer-head">
+          <div class="big-count" id="explorer-count">0</div>
+          <div class="big-count-lbl" id="explorer-label">propostas para a cidade inteira até agora</div>
+        </div>
+        <div class="explorer-cols">
+          <div>
+            <h3 class="col-title">Quem mais propôs</h3>
+            <div id="rank-vereadores"></div>
+          </div>
+          <div>
+            <h3 class="col-title">O que mais pedem</h3>
+            <div id="rank-temas"></div>
+          </div>
+          <div id="col-bairros-wrap">
+            <h3 class="col-title">Bairros mais citados</h3>
+            <div id="rank-bairros"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="subhead-row">
+        <div class="col-title" style="margin:0" id="recent-heading">As propostas mais recentes da cidade</div>
+      </div>
+      <div class="proposta-list" id="recent-list"></div>
+      <button class="btn-dark-wide" id="btn-more-props" style="display:none"></button>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEMAS QUE NÃO SOMEM -->
+  <section class="block" id="repetidos">
+    <div class="container">
+      <div class="eyebrow">Cruzamento automático</div>
+      <h2 class="block-title">O problema que não some</h2>
+      <p class="block-desc">Quando o mesmo tipo de pedido volta várias vezes para a mesma rua ou avenida, é sinal de que a demanda persiste. O site da Câmara não mostra isso — nós cruzamos os pedidos um por um.</p>
+
+      <div class="repeat-grid" id="repeat-grid"></div>
+      <button class="btn-dark-wide" id="btn-more-repeats" style="display:none"></button>
+      <p class="caveat-note">Pedido repetido não prova que a Prefeitura ignorou: pode ser outro trecho da mesma via. Abra o cartão e confira os documentos oficiais antes de cobrar.</p>
+    </div>
+  </section>
+
+  <!-- 3. HOMENAGEM OU TRABALHO -->
+  <section class="block" id="trabalho">
+    <div class="container">
+      <div class="eyebrow">O trabalho da Câmara</div>
+      <h2 class="block-title">Homenagem ou trabalho?</h2>
+      <p class="block-desc" id="trabalho-desc">Toque em qualquer grupo abaixo para ler as propostas uma por uma e tirar sua própria conclusão.</p>
+
       <div class="prop-bar" id="prop-bar"></div>
-      <div class="legend" id="prop-legend"></div>
-    </section>
+      <div class="cat-grid" id="cat-grid"></div>
+    </div>
+  </section>
 
-    <h2 class="section-title">O que pediram para o seu bairro ou rua?</h2>
-    <section class="card">
-      <input type="text" id="search-input" class="search-box" placeholder="Digite seu bairro, rua, assunto (ex.: buraco, iluminação, escola) ou vereador..." />
-      <div class="filter-pills" id="filter-pills">
-        <button class="pill active" data-cat="todos">Todas</button>
-        <button class="pill" data-cat="pedidos_bairros">Pedidos nos bairros</button>
-        <button class="pill" data-cat="perguntas_cobrancas">Perguntas e cobranças</button>
-        <button class="pill" data-cat="propostas_lei">Propostas de lei</button>
-        <button class="pill" data-cat="homenagens">Homenagens</button>
+  <!-- 4. OS 9 VEREADORES -->
+  <section class="block" id="vereadores">
+    <div class="container">
+      <div class="eyebrow">Um por um</div>
+      <h2 class="block-title" id="ver-title">Os 9 vereadores de Arcos</h2>
+      <p class="block-desc">Toque nos números dentro de cada crachá para ler exatamente o que aquele vereador propôs ou clique em <strong>Como cobrar</strong> para copiar uma mensagem formal.</p>
+
+      <div class="filter-bar">
+        <div>
+          <label class="field-lbl" for="v-search">Buscar por nome</label>
+          <input type="text" id="v-search" class="ctrl" placeholder="Ex.: Hernane, Kátia..." />
+        </div>
+        <div>
+          <label class="field-lbl" for="v-party">Partido</label>
+          <select id="v-party" class="ctrl"><option value="todos">Todos os partidos</option></select>
+        </div>
+        <div>
+          <label class="field-lbl" for="v-sort">Ordenar por</label>
+          <select id="v-sort" class="ctrl">
+            <option value="nome">Nome (A–Z)</option>
+            <option value="propostas">Mais propostas</option>
+            <option value="cobrancas">Mais cobranças</option>
+            <option value="presenca_desc">Maior presença</option>
+            <option value="presenca_asc">Menor presença</option>
+          </select>
+        </div>
       </div>
-      <div id="propostas-list"></div>
-    </section>
 
-    <h2 class="section-title">Vereadores — presença e produção</h2>
-    <section class="grid grid-2" id="vereadores-grid"></section>
+      <div id="v-count-info" style="font-size:0.84rem;color:var(--muted);margin-bottom:14px;"></div>
+      <div class="badges-grid" id="vereadores-grid"></div>
+    </div>
+  </section>
 
-    <h2 class="section-title">Como cobrar a Câmara de Arcos</h2>
-    <section class="card">
-      <p style="margin-top:0;"><strong>Não fique só na reclamação em grupo:</strong> registre oficialmente para gerar número de protocolo e prazo de resposta.</p>
-      <ul style="padding-left:18px;margin:0 0 14px;color:var(--muted);">
-        <li><strong>Reuniões ordinárias:</strong> <span id="info-reunioes">Quatro primeiras segundas-feiras do mês, às 18h</span></li>
-        <li><strong>Endereço:</strong> <span id="info-endereco">Rua 25 de Dezembro, nº 760 - Centro, Arcos - MG</span></li>
-        <li><strong>Telefone:</strong> <span id="info-telefone">(37) 3351-3422</span> · <strong>E-mail:</strong> <span id="info-email">contato@camaraarcos.mg.gov.br</span></li>
-      </ul>
-      <div class="btn-row">
-        <a class="btn" id="btn-sapl" target="_blank" rel="noopener">Abrir SAPL oficial</a>
-        <a class="btn btn-outline" id="btn-portal" target="_blank" rel="noopener">Portal e Ouvidoria</a>
-        <button class="btn btn-outline" onclick="abrirModalLAI()">Modelo de pedido LAI</button>
+  <!-- 5. TRANSPARÊNCIA E COMO COBRAR -->
+  <section class="block" id="transparencia">
+    <div class="container">
+      <div class="eyebrow">Transparência e método</div>
+      <h2 class="block-title">De onde vêm os números</h2>
+      <p class="block-desc">Tudo sai automaticamente do sistema oficial da Câmara Municipal de Arcos (SAPL). Nada é inventado ou digitado à mão.</p>
+
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>Presença nas sessões</h3>
+          <p id="m-presenca">Conta a presença registrada no SAPL em cada sessão plenária da legislatura atual. Sessões sem lista publicada não entram na conta.</p>
+        </div>
+        <div class="method-card">
+          <h3>Homenagem ou trabalho</h3>
+          <p>O robô classifica cada proposta pelo tipo e pelas palavras do texto oficial, usando a mesma regra para todos os 9 vereadores. Abra qualquer categoria para conferir.</p>
+        </div>
+        <div class="method-card">
+          <h3>Pedido não é obra feita</h3>
+          <p>Indicações nos bairros são solicitações enviadas à Prefeitura — o Executivo decide se e quando executa. Por isso vale acompanhar e cobrar retorno.</p>
+        </div>
+        <div class="method-card">
+          <h3>Subsídio oficial</h3>
+          <p>Fixado em R$ 5.740,52 em 2025 pela Resolução nº 901/2023 e recomposto em 3,9% para R$ 5.964,40 em 2026 pela <a href="https://sapl.arcos.mg.leg.br/media/sapl/public/normajuridica/2026/4726/resolucao_916.pdf" target="_blank" rel="noopener">Resolução nº 916/2026</a>. Valor bruto, sem 13º nem diárias.</p>
+        </div>
+        <div class="method-card">
+          <h3>Como cobrar oficialmente</h3>
+          <p>Reuniões ordinárias: <strong id="m-reunioes">quatro primeiras segundas-feiras do mês, às 18h</strong>, na Rua 25 de Dezembro, 760. Tel: <span id="m-tel">(37) 3351-3422</span>.</p>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn-cobrar" onclick="abrirModalLAI()">Modelo de pedido LAI</button>
+          </div>
+        </div>
+        <div class="method-card">
+          <h3>Achou um erro?</h3>
+          <p>Clique em <strong>Abrir no SAPL</strong> em qualquer proposta ou crachá e compare com o registro oficial. Se a Câmara corrigir o dado lá, o Fiscaliza Arcos atualiza sozinho na próxima leitura.</p>
+        </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
 
   <footer>
     <div class="container">
       <p id="aviso-legal" style="margin:0 0 8px;"></p>
-      <p style="margin:0;">Dica de uso cidadão: cada proposta e cada vereador têm link direto para o documento oficial no SAPL da Câmara.</p>
+      <p id="footer-source" style="margin:0;"></p>
     </div>
   </footer>
 
-  <!-- Modal Como Cobrar -->
-  <div class="modal-backdrop" id="modal-cobrar">
-    <div class="modal">
-      <h3 id="modal-title" style="margin-top:0;">Como cobrar</h3>
-      <p id="modal-desc" style="color:var(--muted);font-size:0.92rem;margin-top:0;"></p>
-      <div id="modal-links" class="btn-row" style="margin-bottom:12px;"></div>
-      <label style="font-size:0.85rem;font-weight:700;">Mensagem pronta para copiar (e-mail, ouvidoria ou rede social):</label>
-      <textarea class="tpl" id="modal-tpl" readonly></textarea>
-      <div class="btn-row">
-        <button class="btn" onclick="copiarMensagem()">Copiar mensagem</button>
-        <button class="btn btn-outline" onclick="fecharModal()">Fechar</button>
+  <!-- MODAL GENÉRICO (CATEGORIAS / VEREADOR / RUA / COBRAR / LAI) -->
+  <div class="modal-bg" id="modal-bg" onclick="if(event.target===this) fecharModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="modal-title">Detalhes</h3>
+          <div class="modal-sub" id="modal-sub"></div>
+        </div>
+        <button class="modal-close" onclick="fecharModal()" aria-label="Fechar">×</button>
       </div>
+      <div class="modal-tabs" id="modal-tabs" style="display:none"></div>
+      <div class="modal-body" id="modal-body"></div>
     </div>
   </div>
 
   <script>
-    const CAT_LABELS = {
-      pedidos_bairros: { label: "Pedidos nos bairros", color: "#2563eb" },
-      perguntas_cobrancas: { label: "Perguntas e cobranças", color: "#dc2626" },
-      propostas_lei: { label: "Propostas de lei", color: "#059669" },
-      homenagens: { label: "Homenagens", color: "#db2777" },
-      outros: { label: "Outros", color: "#64748b" },
+    const CATS = {
+      pedidos_bairros: {
+        label: "Pedidos de melhoria nos bairros",
+        short: "Pedidos nos bairros",
+        color: "#2563eb",
+        bg: "#eff6ff",
+        desc: "Tapa-buraco, iluminação, poda, bueiro, trânsito e obras. É um pedido: a Prefeitura decide se faz.",
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>'
+      },
+      perguntas_cobrancas: {
+        label: "Perguntas e cobranças",
+        short: "Perguntas e cobranças",
+        color: "#d97706",
+        bg: "#fff7ed",
+        desc: "Requerimentos de informação, pedidos de explicação à Prefeitura e fiscalização de contratos e verbas.",
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+      },
+      propostas_lei: {
+        label: "Propostas de lei",
+        short: "Propostas de lei",
+        color: "#059669",
+        bg: "#ecfdf5",
+        desc: "Projetos que criam regras, programas, direitos ou obrigações permanentes para a cidade.",
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>'
+      },
+      homenagens: {
+        label: "Homenagens",
+        short: "Homenagens",
+        color: "#db2777",
+        bg: "#fdf2f8",
+        desc: "Moções de aplauso ou pesar, títulos de cidadão honorário, nomes de ruas e datas comemorativas.",
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'
+      },
+      outros: {
+        label: "Outros",
+        short: "Outros",
+        color: "#64748b",
+        bg: "#f1f5f9",
+        desc: "Regras internas da Câmara, notas administrativas e demais matérias legislativas.",
+        icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>'
+      }
     };
 
+    const TEMAS = [
+      { id: "transito", label: "Trânsito", keys: ["trânsito", "transito", "quebra-mola", "lombada", "faixa de pedestre", "sinalização", "sinalizacao", "semáforo", "semaforo", "estacionamento", "redutor de velocidade", "rotatória", "rotatoria", "mão única", "ônibus", "onibus"] },
+      { id: "asfalto", label: "Asfalto e buracos", keys: ["asfalto", "buraco", "tapa-buraco", "recapeamento", "pavimentação", "pavimentacao", "calçamento", "calcamento", "meio-fio", "calçada", "calcada", "estrada"] },
+      { id: "saude", label: "Saúde", keys: ["saúde", "saude", "ubs", "psf", "posto de saúde", "upa", "hospital", "médico", "medico", "remédio", "medicamento", "ambulância", "ambulancia", "vacina", "exame", "consulta", "autismo", "tea"] },
+      { id: "educacao", label: "Escolas e educação", keys: ["escola", "creche", "cmei", "aluno", "professor", "educação", "educacao", "merenda", "transporte escolar"] },
+      { id: "iluminacao", label: "Iluminação", keys: ["iluminação", "iluminacao", "lâmpada", "lampada", "poste", "led", "braço de luz", "escuro"] },
+      { id: "agua", label: "Água e esgoto", keys: ["água", "agua", "esgoto", "bueiro", "boca de lobo", "drenagem", "alagamento", "enchente", "vazamento", "copasa", "córrego", "corrego"] },
+      { id: "limpeza", label: "Limpeza e poda", keys: ["limpeza", "poda", "capina", "roçagem", "rocagem", "lixo", "entulho", "lote vago", "árvore", "arvore", "caçamba", "cacamba"] },
+      { id: "lazer", label: "Praças e lazer", keys: ["praça", "praca", "quadra", "campo", "parque", "esporte", "lazer", "academia ao ar livre", "ginásio", "ginasio"] },
+      { id: "seguranca", label: "Segurança", keys: ["segurança", "seguranca", "câmera", "camera", "polícia", "policia", "guarda", "videomonitoramento", "vigilância"] }
+    ];
+
+    const BADGE_TINTS = ["#fef2f2", "#fefce8", "#f0fdf4", "#eff6ff", "#faf5ff", "#f0fdfa", "#fff7ed", "#fdf2f8", "#f1f5f9"];
+
     let DADOS = null;
-    let filtroCat = "todos";
+    let V_MAP = {};
+    let REPEATS = [];
+    let recentLimit = 6;
+    let repeatLimit = 6;
+    let activeSearch = "";
 
-    function fmtBRL(v) {
-      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const fmtNum = n => (Number(n) || 0).toLocaleString("pt-BR");
+    const fmtBRL = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    const esc = s => (s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+    function fmtDataBR(iso) {
+      if (!iso) return "";
+      const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return iso;
+      const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+      return `${parseInt(m[3], 10)} ${meses[parseInt(m[2], 10) - 1]} ${m[1]}`;
     }
 
-    function escapeHtml(s) {
-      return (s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    function fmtMesAno(iso) {
+      if (!iso) return "";
+      const m = iso.match(/^(\d{4})-(\d{2})/);
+      if (!m) return iso;
+      const meses = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+      return `${meses[parseInt(m[2], 10) - 1]} ${m[1]}`;
     }
 
-function iniciarContador(cfg) {
+    function detectarTema(ementa) {
+      const low = (ementa || "").toLowerCase();
+      for (const t of TEMAS) {
+        if (t.keys.some(k => low.includes(k))) return t;
+      }
+      return { id: "geral", label: "Geral" };
+    }
+
+    function extrairVia(ementa) {
+      const m = (ementa || "").match(/(Rua|Avenida|Av\.|Praça|Praca|Travessa|Alameda|Estrada|Rodovia)\s+([A-ZÀ-Ú][A-Za-zÀ-ú0-9\s\.\-]{3,42}?)(?=[,;:\.\(\)]|\s+(?:no|na|em|bairro|próximo|proximo|esquina|entre|altura|nº|n°|com\s+a)|$)/);
+      if (!m) return null;
+      let prefixo = m[1].replace(/^Av\.$/i, "Avenida").replace(/^Praca$/i, "Praça");
+      let nome = m[2].trim().replace(/\s+/g, " ");
+      if (nome.length < 3 || /^\d+$/.test(nome)) return null;
+      return `${prefixo} ${nome}`;
+    }
+
+    function scrollToEl(sel) {
+      document.querySelector(sel)?.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function iniciarContador(cfg) {
       const el = document.getElementById("salary-counter");
       const note = document.getElementById("salary-note");
       const nVer = Number(cfg.numero_vereadores || 9);
+
+      // Faixas oficiais de Arcos (2025: Resolução 901/2023; 2026: Resolução 916/2026 +3,9%)
+      const faixasPadrao = [
+        { inicio: "2025-01-01", fim: "2025-12-31", valor_mensal: 5740.52 },
+        { inicio: "2026-01-01", fim: "2099-12-31", valor_mensal: 5964.40 }
+      ];
       const faixas = Array.isArray(cfg.historico_subsidio) && cfg.historico_subsidio.length
         ? cfg.historico_subsidio
-        : (Number(cfg.salario_mensal_estimado || 0) > 0
-            ? [{ inicio: cfg.data_inicio_mandato || "2025-01-01", fim: "2099-12-31", valor_mensal: Number(cfg.salario_mensal_estimado) }]
-            : []);
+        : faixasPadrao;
 
-      if (!faixas.length) {
-        el.textContent = "Valor pendente de confirmação";
-        note.textContent = cfg.fonte_salario || "";
-        return;
-      }
+      note.textContent = `e subindo agora · ${cfg.fonte_salario || "R$ 5.740,52/mês em 2025 (Res. 901/2023) e R$ 5.964,40/mês em 2026 (Res. 916/2026, +3,9%)."}`;
 
-      note.textContent = `Estimativa para ${nVer} vereadores: ${cfg.fonte_salario || "Lei municipal"}.`;
-
-      const calcularTotal = (agoraMs) => {
+      const calc = (agoraMs) => {
         let total = 0;
         for (const f of faixas) {
           const ini = new Date(f.inicio + "T00:00:00-03:00").getTime();
           const fim = new Date(f.fim + "T23:59:59-03:00").getTime();
           if (agoraMs <= ini) continue;
           const ate = Math.min(agoraMs, fim);
-          const mesesPeriodo = f.fim.endsWith("-12-31") && f.inicio.endsWith("-01-01") && f.fim.slice(0,4) === f.inicio.slice(0,4)
-            ? 12 * ((ate - ini) / (fim - ini))
-            : ((ate - ini) / (30.4375 * 86400000));
-          total += mesesPeriodo * Number(f.valor_mensal) * nVer;
+          const anoFechado = f.inicio.endsWith("-01-01") && f.fim.endsWith("-12-31") && f.inicio.slice(0,4) === f.fim.slice(0,4);
+          const meses = anoFechado ? 12 * ((ate - ini) / (fim - ini)) : ((ate - ini) / (30.4375 * 86400000));
+          total += meses * Number(f.valor_mensal) * nVer;
         }
         return total;
       };
-
-      const tick = () => { el.textContent = fmtBRL(calcularTotal(Date.now())); };
+      const tick = () => { el.textContent = fmtBRL(calc(Date.now())); };
       tick();
       setInterval(tick, 1000);
     }
 
-    function renderProporcao(cats, total) {
-      const bar = document.getElementById("prop-bar");
-      const legend = document.getElementById("prop-legend");
-      bar.innerHTML = "";
-      legend.innerHTML = "";
-      Object.entries(CAT_LABELS).forEach(([k, info]) => {
-        const qtd = cats[k] || 0;
-        if (total > 0 && qtd > 0) {
-          const seg = document.createElement("div");
-          seg.className = "seg";
-          seg.style.width = ((qtd / total) * 100).toFixed(2) + "%";
-          seg.style.background = info.color;
-          seg.title = `${info.label}: ${qtd}`;
-          bar.appendChild(seg);
-        }
-        const item = document.createElement("div");
-        item.className = "legend-item";
-        item.innerHTML = `<span class="swatch" style="background:${info.color}"></span>${info.label}: <span>${qtd}</span>`;
-        legend.appendChild(item);
-      });
+    function avatarHtml(v, sizeClass = "mini-avatar") {
+      const ini = (v?.nome || "V").split(" ").slice(0, 2).map(w => w[0]).join("").toUpperCase();
+      if (v && v.foto) {
+        return `<img class="${sizeClass}" src="${esc(v.foto)}" alt="${esc(v.nome)}" onerror="this.outerHTML='<div class=${sizeClass}>${esc(ini)}</div>'" />`;
+      }
+      return `<div class="${sizeClass}">${esc(ini)}</div>`;
     }
 
-    function renderPropostas() {
-      const wrap = document.getElementById("propostas-list");
-      const q = (document.getElementById("search-input").value || "").toLowerCase().trim();
-      const lista = (DADOS.propostas || []).filter(p => {
-        if (filtroCat !== "todos" && p.categoria !== filtroCat) return false;
+    function propCardHtml(p) {
+      const cat = CATS[p.categoria] || CATS.outros;
+      const tema = p._tema;
+      const tagLabel = tema && tema.id !== "geral" ? tema.label : cat.short;
+      const firstId = (p.autores_ids || [])[0];
+      const v0 = V_MAP[firstId];
+      const extra = (p.autores || []).length > 1 ? ` <span style="color:var(--muted);font-weight:600">+${p.autores.length - 1}</span>` : "";
+      const link = p.link_pdf || p.link_oficial;
+
+      return `
+        <article class="prop-card">
+          <div class="prop-ico" style="background:${cat.bg};color:${cat.color}">${cat.icon}</div>
+          <div class="prop-body">
+            <h4 class="prop-title">${esc(p.ementa)}</h4>
+            <div class="prop-meta">
+              <span class="pill-tag" style="background:${cat.bg};color:${cat.color}">${esc(tagLabel)}</span>
+              <span>${esc(fmtDataBR(p.data))}</span>
+              <span>·</span>
+              <span>${esc(p.numero)}</span>
+            </div>
+            <div class="prop-foot">
+              <div class="prop-authors">
+                ${avatarHtml(v0)}
+                <span>${esc((p.autores || [])[0] || "Vereador")}${extra}</span>
+              </div>
+              <a class="ext-link" href="${esc(link)}" target="_blank" rel="noopener">Abrir na Câmara ↗</a>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderExplorer() {
+      const q = activeSearch.toLowerCase().trim();
+      const filtered = DADOS.propostas.filter(p => {
         if (!q) return true;
-        const hay = `${p.numero} ${p.ementa} ${(p.autores || []).join(" ")} ${(p.bairros || []).join(" ")}`.toLowerCase();
+        const hay = `${p.ementa} ${p.numero} ${(p.autores || []).join(" ")} ${(p.bairros || []).join(" ")} ${p._tema.label}`.toLowerCase();
         return hay.includes(q);
       });
 
-      if (!lista.length) {
-        wrap.innerHTML = `<div class="empty-state">${(DADOS.propostas || []).length === 0 ? "Ainda aguardando a primeira execução do robô no GitHub Actions." : "Nenhuma proposta encontrada para essa busca."}</div>`;
+      document.getElementById("explorer-count").textContent = fmtNum(filtered.length);
+      document.getElementById("explorer-label").innerHTML = q
+        ? `propostas citam <strong>${esc(activeSearch)}</strong> até agora`
+        : `propostas para <strong>a cidade inteira</strong> até agora`;
+
+      // 1. Quem mais propôs
+      const byVer = {};
+      filtered.forEach(p => (p.autores_ids || []).forEach(id => { byVer[id] = (byVer[id] || 0) + 1; }));
+      const topVer = Object.entries(byVer).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const maxVer = topVer[0]?.[1] || 1;
+      document.getElementById("rank-vereadores").innerHTML = topVer.length
+        ? topVer.map(([id, cnt]) => {
+            const v = V_MAP[id];
+            if (!v) return "";
+            const pct = Math.max(6, Math.round((cnt / maxVer) * 100));
+            return `
+              <div class="rank-row" onclick="abrirModalVereadorPropostas(${v.id}, 'todos')">
+                ${avatarHtml(v)}
+                <div class="rank-body">
+                  <div class="rank-top">
+                    <span class="rank-name">${esc(v.nome)} <span class="rank-party">· ${esc(v.partido)}</span></span>
+                    <span class="rank-num">${fmtNum(cnt)}</span>
+                  </div>
+                  <div class="rank-bar-bg"><div class="rank-bar-fill" style="width:${pct}%"></div></div>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<p style="font-size:0.86rem;color:var(--muted)">Nenhum registro para esse filtro.</p>`;
+
+      // 2. Temas mais pedidos
+      const byTema = {};
+      filtered.forEach(p => {
+        if (p._tema && p._tema.id !== "geral") {
+          byTema[p._tema.label] = (byTema[p._tema.label] || 0) + 1;
+        }
+      });
+      const topTema = Object.entries(byTema).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      document.getElementById("rank-temas").innerHTML = topTema.length
+        ? topTema.map(([lbl, cnt]) => `
+            <div class="topic-row" onclick="setBusca('${esc(lbl)}')">
+              <div class="topic-left">
+                <div class="topic-ico">●</div>
+                <span>${esc(lbl)}</span>
+              </div>
+              <span class="topic-cnt">${fmtNum(cnt)}</span>
+            </div>
+          `).join("")
+        : `<p style="font-size:0.86rem;color:var(--muted)">Sem temas específicos neste filtro.</p>`;
+
+      // 3. Bairros mais citados
+      const byBairro = {};
+      filtered.forEach(p => (p.bairros || []).forEach(b => { byBairro[b] = (byBairro[b] || 0) + 1; }));
+      const topBairro = Object.entries(byBairro).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      document.getElementById("rank-bairros").innerHTML = topBairro.length
+        ? topBairro.map(([b, cnt]) => `
+            <div class="topic-row" onclick="setBusca('${esc(b)}')">
+              <div class="topic-left">
+                <div class="topic-ico" style="background:var(--brand-soft);color:var(--brand)">⌖</div>
+                <span style="color:var(--brand)">${esc(b)}</span>
+              </div>
+              <span class="topic-cnt">${fmtNum(cnt)}</span>
+            </div>
+          `).join("")
+        : `<p style="font-size:0.86rem;color:var(--muted)">Nenhum bairro identificado neste filtro.</p>`;
+
+      // Lista recente
+      document.getElementById("recent-heading").textContent = q
+        ? `Pedidos mais recentes sobre "${activeSearch}"`
+        : "As propostas mais recentes da cidade";
+
+      const slice = filtered.slice(0, recentLimit);
+      document.getElementById("recent-list").innerHTML = slice.length
+        ? slice.map(propCardHtml).join("")
+        : `<p style="color:var(--muted)">Nenhuma proposta encontrada.</p>`;
+
+      const btnMore = document.getElementById("btn-more-props");
+      const rem = filtered.length - slice.length;
+      if (rem > 0) {
+        btnMore.style.display = "block";
+        btnMore.textContent = `Mostrar mais 6 de ${fmtNum(rem)} restantes`;
+        btnMore.onclick = () => { recentLimit += 6; renderExplorer(); };
+      } else {
+        btnMore.style.display = "none";
+      }
+    }
+
+    function setBusca(val) {
+      activeSearch = val;
+      recentLimit = 6;
+      const inp = document.getElementById("search-input");
+      inp.value = val;
+      document.getElementById("search-clear").style.display = val ? "block" : "none";
+      document.querySelectorAll("#bairro-chips .chip").forEach(c => {
+        c.classList.toggle("active", c.dataset.val.toLowerCase() === val.toLowerCase());
+      });
+      renderExplorer();
+    }
+
+    function buildRepeats() {
+      const groups = {};
+      DADOS.propostas.forEach(p => {
+        if (p.categoria === "homenagens") return;
+        const via = extrairVia(p.ementa);
+        if (!via) return;
+        const temaLbl = p._tema.id !== "geral" ? p._tema.label : "Melhoria urbana";
+        const key = `${via.toLowerCase()}|${temaLbl}`;
+        if (!groups[key]) {
+          groups[key] = { via, tema: temaLbl, bairros: new Set(), autores: new Set(), datas: [], itens: [] };
+        }
+        groups[key].itens.push(p);
+        (p.bairros || []).forEach(b => groups[key].bairros.add(b));
+        (p.autores || []).forEach(a => groups[key].autores.add(a));
+        if (p.data) groups[key].datas.push(p.data);
+      });
+
+      REPEATS = Object.values(groups)
+        .filter(g => g.itens.length >= 2)
+        .sort((a, b) => b.itens.length - a.itens.length);
+
+      renderRepeats();
+    }
+
+    function renderRepeats() {
+      const grid = document.getElementById("repeat-grid");
+      const btn = document.getElementById("btn-more-repeats");
+      if (!REPEATS.length) {
+        grid.innerHTML = `<p style="color:var(--muted)">Ainda não há ruas com múltiplos pedidos repetidos identificados.</p>`;
+        btn.style.display = "none";
         return;
       }
 
-      wrap.innerHTML = lista.slice(0, 60).map(p => {
-        const info = CAT_LABELS[p.categoria] || CAT_LABELS.outros;
-        const docLink = p.link_pdf || p.link_oficial;
+      const slice = REPEATS.slice(0, repeatLimit);
+      grid.innerHTML = slice.map((g, idx) => {
+        const datas = g.datas.slice().sort();
+        const periodo = datas.length >= 2 ? `de ${fmtMesAno(datas[0])} a ${fmtMesAno(datas[datas.length - 1])}` : fmtMesAno(datas[0] || "");
+        const hood = Array.from(g.bairros)[0] || "Arcos-MG";
         return `
-          <div class="proposta-item">
-            <div style="margin-bottom:6px;">
-              <span class="tag t-${p.categoria}">${info.label}</span>
-              <strong style="font-size:0.9rem;">${escapeHtml(p.numero)}</strong>
-              <span style="color:var(--muted);font-size:0.82rem;">· ${escapeHtml(p.data || "")}</span>
+          <div class="repeat-card">
+            <div class="repeat-top">
+              <div class="repeat-num">
+                <strong>${g.itens.length}</strong>
+                <span>vezes</span>
+              </div>
+              <div>
+                <div class="repeat-street">${esc(g.via)}</div>
+                <div class="repeat-hood">${esc(hood)}</div>
+              </div>
             </div>
-            <div style="font-size:0.96rem;margin-bottom:6px;">${escapeHtml(p.ementa)}</div>
-            <div style="font-size:0.84rem;color:var(--muted);">
-              Autor(es): <strong>${escapeHtml((p.autores || []).join(", ") || "Não informado")}</strong>
-              · <a href="${escapeHtml(p.link_oficial)}" target="_blank" rel="noopener" style="text-decoration:underline;">Ver no SAPL</a>
-              ${p.link_pdf ? ` · <a href="${escapeHtml(docLink)}" target="_blank" rel="noopener" style="text-decoration:underline;">Abrir PDF</a>` : ""}
+            <div class="repeat-meta">
+              <span class="pill-tag" style="background:var(--blue-bg);color:var(--blue)">${esc(g.tema)}</span>
+              <span>${g.autores.size} vereador(es) pediram</span>
+              <span>· ${esc(periodo)}</span>
             </div>
+            <button class="repeat-cta" onclick="abrirModalRepetido(${idx})">Ver pedidos e cobrar →</button>
           </div>
         `;
       }).join("");
-      if (lista.length > 60) {
-        wrap.innerHTML += `<p style="font-size:0.84rem;color:var(--muted);text-align:center;">Mostrando as 60 mais recentes de ${lista.length} encontradas. Refine a busca para filtrar mais.</p>`;
+
+      const rem = REPEATS.length - slice.length;
+      if (rem > 0) {
+        btn.style.display = "block";
+        btn.textContent = `Mostrar mais ruas (${rem} na fila)`;
+        btn.onclick = () => { repeatLimit += 6; renderRepeats(); };
+      } else {
+        btn.style.display = "none";
       }
+    }
+
+    function renderCategorias() {
+      const cats = DADOS.resumo?.categorias || {};
+      const total = DADOS.resumo?.total_propostas || 0;
+      document.getElementById("trabalho-desc").textContent = `São ${fmtNum(total)} propostas de vereadores até agora, e a conta sobe automaticamente. Toque em um grupo para ler cada uma.`;
+
+      const bar = document.getElementById("prop-bar");
+      const grid = document.getElementById("cat-grid");
+      bar.innerHTML = "";
+      grid.innerHTML = "";
+
+      Object.entries(CATS).forEach(([k, info]) => {
+        const qtd = cats[k] || 0;
+        if (total > 0 && qtd > 0) {
+          const seg = document.createElement("div");
+          seg.style.width = ((qtd / total) * 100).toFixed(2) + "%";
+          seg.style.background = info.color;
+          seg.title = `${info.short}: ${qtd}`;
+          bar.appendChild(seg);
+        }
+        const card = document.createElement("div");
+        card.className = "cat-card";
+        card.style.background = info.bg;
+        card.onclick = () => abrirModalCategoria(k);
+        card.innerHTML = `
+          <div>
+            <div class="cat-head">
+              <div class="cat-ico" style="color:${info.color}">${info.icon}</div>
+              <div>
+                <div class="cat-num" style="color:${info.color}">${fmtNum(qtd)}</div>
+                <div class="cat-name">${esc(info.short)}</div>
+              </div>
+            </div>
+            <p class="cat-desc" style="margin-top:12px;">${esc(info.desc)}</p>
+          </div>
+          <div class="cat-link" style="color:${info.color}">Ver todas →</div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function ringSvg(pct) {
+      const r = 24;
+      const c = 2 * Math.PI * r;
+      const off = c - (pct / 100) * c;
+      const col = pct >= 90 ? "#0f172a" : pct >= 75 ? "#d97706" : "#dc2626";
+      return `
+        <svg width="58" height="58" viewBox="0 0 58 58">
+          <circle cx="29" cy="29" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="5.5"/>
+          <circle cx="29" cy="29" r="${r}" fill="none" stroke="${col}" stroke-width="5.5"
+            stroke-dasharray="${c}" stroke-dashoffset="${off}" stroke-linecap="round"
+            transform="rotate(-90 29 29)"/>
+        </svg>
+      `;
     }
 
     function renderVereadores() {
-      const grid = document.getElementById("vereadores-grid");
-      const lista = DADOS.vereadores || [];
-      if (!lista.length) {
-        grid.innerHTML = `<div class="card empty-state" style="grid-column:1/-1;">Assim que o robô rodar pela primeira vez no GitHub Actions, os crachás dos 9 vereadores aparecerão aqui automaticamente.</div>`;
-        return;
-      }
+      const q = (document.getElementById("v-search").value || "").toLowerCase().trim();
+      const party = document.getElementById("v-party").value;
+      const sort = document.getElementById("v-sort").value;
 
-      grid.innerHTML = lista.map(v => {
-        const totalS = (v.presencas || 0) + (v.ausencias || 0);
-        const pct = totalS > 0 ? Math.round((v.presencas / totalS) * 100) : null;
-        const iniciais = (v.nome || "V").split(" ").slice(0,2).map(w => w[0]).join("").toUpperCase();
-        const avatar = v.foto
-          ? `<img class="v-avatar" src="${escapeHtml(v.foto)}" alt="${escapeHtml(v.nome)}" onerror="this.style.display='none'" />`
-          : `<div class="v-avatar">${escapeHtml(iniciais)}</div>`;
-        const ticks = (v.historico_sessoes || []).slice(-24).map(h =>
-          `<span class="tick ${h.presente ? "ok" : "no"}" title="${escapeHtml(h.data || "")} — ${h.presente ? "Presente" : "Ausente"}"></span>`
-        ).join("");
+      let lista = DADOS.vereadores.filter(v => {
+        if (party !== "todos" && v.partido !== party) return false;
+        if (q && !`${v.nome} ${v.nome_completo} ${v.partido}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const pctOf = v => {
+        const t = (v.presencas || 0) + (v.ausencias || 0);
+        return t > 0 ? (v.presencas / t) * 100 : -1;
+      };
+      if (sort === "nome") lista.sort((a, b) => a.nome.localeCompare(b.nome));
+      if (sort === "propostas") lista.sort((a, b) => (b.total_propostas || 0) - (a.total_propostas || 0));
+      if (sort === "cobrancas") lista.sort((a, b) => (b.contagem?.perguntas_cobrancas || 0) - (a.contagem?.perguntas_cobrancas || 0));
+      if (sort === "presenca_desc") lista.sort((a, b) => pctOf(b) - pctOf(a));
+      if (sort === "presenca_asc") lista.sort((a, b) => pctOf(a) - pctOf(b));
+
+      document.getElementById("v-count-info").textContent = `Mostrando ${lista.length} de ${DADOS.vereadores.length} vereadores.`;
+
+      const salAtual = Number(DADOS.config?.salario_mensal_estimado || 5964.40) || 5964.40;
+      document.getElementById("vereadores-grid").innerHTML = lista.map((v, i) => {
+        const totS = (v.presencas || 0) + (v.ausencias || 0);
+        const pct = totS > 0 ? Math.round((v.presencas / totS) * 100) : null;
         const c = v.contagem || {};
+        const totP = v.total_propostas || 0;
+        const tint = BADGE_TINTS[i % BADGE_TINTS.length];
+        const barSegs = Object.entries(CATS).map(([k, info]) => {
+          const w = totP > 0 ? ((c[k] || 0) / totP) * 100 : 0;
+          return w > 0 ? `<div style="width:${w.toFixed(1)}%;background:${info.color}"></div>` : "";
+        }).join("");
+
         return `
-          <div class="card v-card">
-            <div class="v-head">
-              ${avatar}
-              <div>
-                <p class="v-name">${escapeHtml(v.nome)}</p>
-                <div class="v-party">${escapeHtml(v.partido)} · ${totalS > 0 ? `${v.presencas}/${totalS} sessões (${pct}%)` : "presença não publicada"}</div>
+          <article class="badge-card">
+            <div class="badge-top" style="background:${tint}">
+              <div class="lanyard-slot"></div>
+              <div class="badge-id">
+                ${avatarHtml(v, "badge-photo")}
+                <div>
+                  <h3 class="badge-name">${esc(v.nome)}</h3>
+                  <div class="badge-full">${esc(v.nome_completo)}</div>
+                  <span class="party-tag">${esc(v.partido)}</span>
+                </div>
               </div>
             </div>
-            ${ticks ? `<div class="strip">${ticks}</div>` : ""}
-            <div style="font-size:0.86rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;">
-              <span>🟦 Bairros: <strong>${c.pedidos_bairros || 0}</strong></span>
-              <span>🟥 Cobranças: <strong>${c.perguntas_cobrancas || 0}</strong></span>
-              <span>🟩 Leis: <strong>${c.propostas_lei || 0}</strong></span>
-              <span>🟪 Homenagens: <strong>${c.homenagens || 0}</strong></span>
+            <div class="badge-body">
+              <div class="att-row">
+                <div class="ring-wrap">
+                  ${pct !== null ? ringSvg(pct) : ringSvg(0)}
+                  <div class="ring-txt">${pct !== null ? pct + "%" : "—"}</div>
+                </div>
+                <div class="att-info">
+                  <strong>${totS > 0 ? `${v.presencas} de ${totS} sessões` : "Presença não registrada"}</strong>
+                  <span>${totS > 0 ? `${v.ausencias} ausência(s) registrada(s)` : "Consulte o SAPL oficial"}</span>
+                </div>
+              </div>
+
+              <div class="mini-stats">
+                <div class="mini-box">
+                  <strong>${fmtBRL(salAtual)}</strong>
+                  <span>subsídio bruto/mês (2026)</span>
+                </div>
+                <div class="mini-box">
+                  <strong>${fmtNum(totP)}</strong>
+                  <span>propostas no mandato</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="col-title" style="margin-bottom:8px;">O que propôs até agora</div>
+                <div class="prop-bar" style="height:8px;margin-bottom:10px;">${barSegs}</div>
+                <div class="v-cat-list">
+                  ${Object.entries(CATS).map(([k, info]) => `
+                    <button class="v-cat-btn" onclick="abrirModalVereadorPropostas(${v.id}, '${k}')">
+                      <span><span class="dot-sq" style="background:${info.color}"></span>${esc(info.short)}</span>
+                      <strong>${fmtNum(c[k] || 0)} ›</strong>
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div class="badge-actions">
+                <a class="ext-link" href="${esc(v.link_oficial)}" target="_blank" rel="noopener">Ficha oficial ↗</a>
+                <button class="btn-cobrar" onclick="abrirModalCobrar(${v.id})">Como cobrar</button>
+              </div>
             </div>
-            <div class="btn-row">
-              <a class="btn btn-outline" href="${escapeHtml(v.link_oficial)}" target="_blank" rel="noopener">Ficha no SAPL</a>
-              <button class="btn" onclick="abrirModalVereador(${v.id})">Como cobrar</button>
-            </div>
-          </div>
+          </article>
         `;
       }).join("");
     }
 
-    function abrirModalVereador(id) {
-      const v = (DADOS.vereadores || []).find(x => x.id === id);
-      if (!v) return;
-      document.getElementById("modal-title").textContent = `Como cobrar: ${v.nome} (${v.partido})`;
-      document.getElementById("modal-desc").textContent = `Canais oficiais registrados na Câmara Municipal de Arcos. Prefira sempre e-mail ou ouvidoria para gerar protocolo.`;
-      document.getElementById("modal-links").innerHTML = `
-        ${v.email ? `<a class="btn btn-outline" href="mailto:${escapeHtml(v.email)}">Enviar e-mail</a>` : ""}
-        <a class="btn btn-outline" href="${escapeHtml(v.link_oficial)}" target="_blank" rel="noopener">Perfil no SAPL</a>
-      `;
-      document.getElementById("modal-tpl").value =
-`Olá, vereador(a) ${v.nome}.
+    /* MODAIS */
+    function openModal(title, sub, bodyHtml, tabsHtml = "") {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-sub").textContent = sub;
+      const tabsEl = document.getElementById("modal-tabs");
+      if (tabsHtml) {
+        tabsEl.style.display = "flex";
+        tabsEl.innerHTML = tabsHtml;
+      } else {
+        tabsEl.style.display = "none";
+        tabsEl.innerHTML = "";
+      }
+      document.getElementById("modal-body").innerHTML = bodyHtml;
+      document.getElementById("modal-bg").classList.add("open");
+    }
 
-Sou morador(a) do bairro [SEU BAIRRO], em Arcos-MG, e acompanho o trabalho da Câmara pelo SAPL oficial.
+    function fecharModal() {
+      document.getElementById("modal-bg").classList.remove("open");
+    }
+
+    function renderListaModal(itens, temaFiltro = "todos") {
+      const filt = temaFiltro === "todos" ? itens : itens.filter(p => p._tema.label === temaFiltro);
+      document.getElementById("modal-body").innerHTML = filt.length
+        ? filt.slice(0, 80).map(propCardHtml).join("")
+        : `<p style="color:var(--muted)">Nenhuma proposta neste filtro.</p>`;
+    }
+
+    function abrirModalCategoria(catKey, vereadorId = null) {
+      const info = CATS[catKey] || { label: "Todas as propostas" };
+      const itens = DADOS.propostas.filter(p => {
+        if (catKey !== "todos" && p.categoria !== catKey) return false;
+        if (vereadorId && !(p.autores_ids || []).includes(vereadorId)) return false;
+        return true;
+      });
+      const v = vereadorId ? V_MAP[vereadorId] : null;
+      const title = v ? `${v.nome} — ${info.label}` : info.label;
+      const sub = `${fmtNum(itens.length)} registro(s) oficial(is) no SAPL`;
+
+      const temaCounts = {};
+      itens.forEach(p => {
+        if (p._tema && p._tema.id !== "geral") {
+          temaCounts[p._tema.label] = (temaCounts[p._tema.label] || 0) + 1;
+        }
+      });
+      const topTemas = Object.entries(temaCounts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+      window._MODAL_ITENS = itens;
+      const tabsHtml = topTemas.length > 1
+        ? `<button class="chip active" onclick="trocarTabModal(this,'todos')">Tudo ${fmtNum(itens.length)}</button>` +
+          topTemas.map(([lbl, c]) => `<button class="chip" onclick="trocarTabModal(this,'${esc(lbl)}')">${esc(lbl)} ${c}</button>`).join("")
+        : "";
+
+      openModal(title, sub, itens.length ? itens.slice(0, 80).map(propCardHtml).join("") : `<p style="color:var(--muted)">Nenhum registro nesta categoria.</p>`, tabsHtml);
+    }
+
+    function trocarTabModal(btn, tema) {
+      document.querySelectorAll("#modal-tabs .chip").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderListaModal(window._MODAL_ITENS || [], tema);
+    }
+
+    function abrirModalVereadorPropostas(id, catKey) {
+      abrirModalCategoria(catKey, id);
+    }
+
+    function abrirModalRepetido(idx) {
+      const g = REPEATS[idx];
+      if (!g) return;
+      const msg = `Olá, Câmara Municipal de Arcos.
+
+No SAPL oficial constam ${g.itens.length} pedidos sobre "${g.tema}" envolvendo ${g.via}. Gostaria de saber qual providência foi tomada pela Prefeitura e se há previsão de execução.
+
+Obrigado!`;
+      const body = `
+        <div style="background:var(--surface);padding:14px;border-radius:12px;">
+          <div style="font-size:0.84rem;font-weight:700;margin-bottom:6px;">Mensagem pronta para cobrar sobre ${esc(g.via)}:</div>
+          <textarea class="tpl-box" id="tpl-copy" readonly>${esc(msg)}</textarea>
+          <div class="btn-row" style="margin-top:8px;">
+            <button class="btn-cobrar" onclick="copiarTpl()">Copiar mensagem</button>
+            <a class="btn-outline" href="mailto:${esc(DADOS.config?.email_camara || "")}">Enviar por e-mail</a>
+          </div>
+        </div>
+        ${g.itens.map(propCardHtml).join("")}
+      `;
+      openModal(`${g.via} (${g.itens.length} pedidos)`, `Tema: ${g.tema} · ${g.autores.size} vereador(es) já pediram`, body);
+    }
+
+    function abrirModalCobrar(id) {
+      const v = V_MAP[id];
+      if (!v) return;
+      const msg = `Olá, vereador(a) ${v.nome}.
+
+Sou morador(a) do bairro [SEU BAIRRO], em Arcos-MG, e acompanho o mandato pelo SAPL oficial.
 
 Gostaria de pedir atenção e fiscalização para o seguinte problema: [DESCREVA O PROBLEMA E A RUA].
 
-O(a) senhor(a) pode protocolar um pedido de informação ou indicação e informar o número do documento no SAPL para acompanharmos?
+O(a) senhor(a) pode protocolar uma indicação ou pedido de informação e informar o número no SAPL para acompanharmos?
 
-Agradeço pela atenção e aguardo retorno.`;
-      document.getElementById("modal-cobrar").classList.add("open");
+Agradeço pela atenção.`;
+      const body = `
+        <p style="margin:0;font-size:0.9rem;color:var(--muted-strong);">Prefira sempre canais oficiais (e-mail, ouvidoria ou protocolo na Câmara) para gerar número de acompanhamento.</p>
+        <div class="btn-row">
+          ${v.email ? `<a class="btn-cobrar" href="mailto:${esc(v.email)}">Enviar e-mail direto</a>` : ""}
+          <a class="btn-outline" href="${esc(v.link_oficial)}" target="_blank" rel="noopener">Abrir ficha oficial no SAPL ↗</a>
+        </div>
+        <label style="font-size:0.84rem;font-weight:700;">Mensagem pronta para copiar:</label>
+        <textarea class="tpl-box" id="tpl-copy" readonly>${esc(msg)}</textarea>
+        <div class="btn-row">
+          <button class="btn-cobrar" onclick="copiarTpl()">Copiar mensagem</button>
+          <button class="btn-outline" onclick="fecharModal()">Fechar</button>
+        </div>
+      `;
+      openModal(`Como cobrar: ${v.nome} (${v.partido})`, "Canais oficiais da Câmara Municipal de Arcos", body);
     }
 
     function abrirModalLAI() {
-      document.getElementById("modal-title").textContent = "Pedido pela Lei de Acesso à Informação (LAI)";
-      document.getElementById("modal-desc").textContent = "A Lei 12.527/2011 dá prazo de até 20 dias (prorrogáveis por mais 10) para a Câmara responder. Envie pelo Portal/Ouvidoria ou e-mail oficial.";
-      document.getElementById("modal-links").innerHTML = `
-        <a class="btn btn-outline" href="mailto:${escapeHtml(DADOS.config.email_camara || "")}">E-mail da Câmara</a>
-        <a class="btn btn-outline" href="${escapeHtml(DADOS.config.portal_url || "")}" target="_blank" rel="noopener">Portal da Câmara</a>
-      `;
-      document.getElementById("modal-tpl").value =
-`À Ouvidoria / e-SIC da Câmara Municipal de Arcos-MG,
+      const msg = `À Ouvidoria / e-SIC da Câmara Municipal de Arcos-MG,
 
-Com base na Lei Federal nº 12.527/2011 (Lei de Acesso à Informação), solicito em formato aberto (CSV ou planilha) ou PDF pesquisável:
+Com base na Lei Federal nº 12.527/2011 (Lei de Acesso à Informação), solicito em formato aberto (planilha/CSV) ou PDF pesquisável:
 
-1. O valor mensal bruto e líquido vigente do subsídio dos vereadores e do Presidente da Câmara, indicando a norma que o atualizou (ex.: Resolução nº 901/2023 e Resolução nº 916/2026);
-2. A lista de diárias, ressarcimentos e verbas de gabinete pagas por parlamentar desde 01/01/2025;
-3. As atas e listas de presença (com indicação de faltas justificadas e não justificadas) das sessões ordinárias e extraordinárias desde 01/01/2025.
+1. A folha de pagamento mensal e diárias/ressarcimentos pagos por parlamentar desde 01/01/2025;
+2. As atas e listas de presença (diferenciando faltas justificadas e não justificadas) das sessões ordinárias e extraordinárias desde 01/01/2025;
+3. O detalhamento das emendas parlamentares apresentadas por cada vereador.
 
 Atenciosamente,
 [SEU NOME COMPLETO]
 [SEU E-MAIL]`;
-      document.getElementById("modal-cobrar").classList.add("open");
+      const body = `
+        <p style="margin:0;font-size:0.9rem;color:var(--muted-strong);">Pela Lei nº 12.527/2011, o órgão público tem até 20 dias (prorrogáveis por mais 10) para responder ao pedido oficial.</p>
+        <textarea class="tpl-box" id="tpl-copy" readonly>${esc(msg)}</textarea>
+        <div class="btn-row">
+          <button class="btn-cobrar" onclick="copiarTpl()">Copiar modelo LAI</button>
+          <a class="btn-outline" href="mailto:${esc(DADOS.config?.email_camara || "")}">Enviar para a Câmara</a>
+          <a class="btn-outline" href="${esc(DADOS.config?.portal_url || "#")}" target="_blank" rel="noopener">Portal / Ouvidoria ↗</a>
+        </div>
+      `;
+      openModal("Pedido pela Lei de Acesso à Informação (LAI)", "Solicite dados complementares diretamente à Câmara", body);
     }
 
-    function fecharModal() {
-      document.getElementById("modal-cobrar").classList.remove("open");
-    }
-
-    function copiarMensagem() {
-      const ta = document.getElementById("modal-tpl");
-      ta.select();
-      navigator.clipboard.writeText(ta.value).catch(() => document.execCommand("copy"));
+    function copiarTpl() {
+      const el = document.getElementById("tpl-copy");
+      if (!el) return;
+      el.select();
+      navigator.clipboard?.writeText(el.value).catch(() => document.execCommand("copy"));
     }
 
     async function init() {
@@ -466,36 +1773,59 @@ Atenciosamente,
       const cfg = DADOS.config || {};
       const res = DADOS.resumo || {};
 
-      document.getElementById("site-title").textContent = cfg.nome_site || "Fiscaliza Arcos";
-      document.getElementById("site-subtitle").textContent = cfg.subtitulo || "";
-      document.getElementById("status-live").textContent = `Dados conferidos: ${DADOS.atualizado_em || "—"}`;
-      document.getElementById("aviso-legal").textContent = cfg.aviso_legal || "";
-      document.getElementById("info-reunioes").textContent = cfg.horario_reunioes || "";
-      document.getElementById("info-endereco").textContent = cfg.endereco_camara || "";
-      document.getElementById("info-telefone").textContent = cfg.telefone_camara || "";
-      document.getElementById("info-email").textContent = cfg.email_camara || "";
-      document.getElementById("btn-sapl").href = cfg.sapl_url || "#";
-      document.getElementById("btn-portal").href = cfg.portal_url || "#";
+      // Enriquecer propostas com tema e mapear vereadores
+      DADOS.vereadores = DADOS.vereadores || [];
+      DADOS.propostas = (DADOS.propostas || []).map(p => ({ ...p, _tema: detectarTema(p.ementa) }));
+      DADOS.vereadores.forEach(v => { V_MAP[v.id] = v; });
 
-      document.getElementById("kpi-total").textContent = res.total_propostas || 0;
-      document.getElementById("kpi-bairros").textContent = (res.categorias && res.categorias.pedidos_bairros) || 0;
-      document.getElementById("kpi-cobrancas").textContent = (res.categorias && res.categorias.perguntas_cobrancas) || 0;
-      document.getElementById("kpi-homenagens").textContent = (res.categorias && res.categorias.homenagens) || 0;
+      document.getElementById("status-live").textContent = `Ao vivo · conferido em ${DADOS.atualizado_em || "—"}`;
+      document.getElementById("hero-footnote").textContent = `Última conferência no SAPL: ${DADOS.atualizado_em || "—"} · ${fmtNum(res.total_sessoes || 0)} sessões registradas neste mandato. O robô volta lá duas vezes por dia.`;
+      document.getElementById("kpi-total").textContent = fmtNum(res.total_propostas || 0);
+      document.getElementById("kpi-bairros").textContent = fmtNum(res.categorias?.pedidos_bairros || 0);
+      document.getElementById("kpi-cobrancas").textContent = fmtNum(res.categorias?.perguntas_cobrancas || 0);
+      document.getElementById("kpi-homenagens").textContent = fmtNum(res.categorias?.homenagens || 0);
+      document.getElementById("ver-title").textContent = `Os ${DADOS.vereadores.length || 9} vereadores de Arcos`;
+      document.getElementById("m-presenca").textContent = `Conta a presença registrada no SAPL nas ${fmtNum(res.total_sessoes || 0)} sessões da legislatura atual${DADOS.ultima_sessao ? ` (última em ${fmtDataBR(DADOS.ultima_sessao)})` : ""}.`;
+      document.getElementById("m-reunioes").textContent = cfg.horario_reunioes || "Quatro primeiras segundas-feiras do mês, às 18h";
+      document.getElementById("m-tel").textContent = cfg.telefone_camara || "(37) 3351-3422";
+      document.getElementById("aviso-legal").textContent = cfg.aviso_legal || "";
+      document.getElementById("footer-source").textContent = `Fonte: sistema legislativo oficial da Câmara Municipal de Arcos (${cfg.sapl_url || "sapl.arcos.mg.leg.br"}). Coleta de ${DADOS.atualizado_em || "—"}.`;
 
       iniciarContador(cfg);
-      renderProporcao(res.categorias || {}, res.total_propostas || 0);
-      renderPropostas();
+
+      // Chips de bairros mais citados
+      const bCount = {};
+      DADOS.propostas.forEach(p => (p.bairros || []).forEach(b => { bCount[b] = (bCount[b] || 0) + 1; }));
+      const topBairros = Object.entries(bCount).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      document.getElementById("bairro-chips").innerHTML = topBairros.map(([b]) =>
+        `<button class="chip" data-val="${esc(b)}" onclick="setBusca(activeSearch==='${esc(b)}' ? '' : '${esc(b)}')">${esc(b)}</button>`
+      ).join("");
+
+      // Partidos no dropdown
+      const partidos = [...new Set(DADOS.vereadores.map(v => v.partido).filter(Boolean))].sort();
+      const selP = document.getElementById("v-party");
+      partidos.forEach(pt => {
+        const opt = document.createElement("option");
+        opt.value = pt; opt.textContent = pt;
+        selP.appendChild(opt);
+      });
+
+      renderExplorer();
+      buildRepeats();
+      renderCategorias();
       renderVereadores();
 
-      document.getElementById("search-input").addEventListener("input", renderPropostas);
-      document.querySelectorAll(".pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          filtroCat = btn.dataset.cat;
-          renderPropostas();
-        });
+      document.getElementById("search-input").addEventListener("input", e => {
+        activeSearch = e.target.value;
+        recentLimit = 6;
+        document.getElementById("search-clear").style.display = activeSearch ? "block" : "none";
+        document.querySelectorAll("#bairro-chips .chip").forEach(c => c.classList.remove("active"));
+        renderExplorer();
       });
+      document.getElementById("search-clear").addEventListener("click", () => setBusca(""));
+      document.getElementById("v-search").addEventListener("input", renderVereadores);
+      document.getElementById("v-party").addEventListener("change", renderVereadores);
+      document.getElementById("v-sort").addEventListener("change", renderVereadores);
     }
 
     init();
