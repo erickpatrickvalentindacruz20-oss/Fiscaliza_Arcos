@@ -263,26 +263,40 @@
       return (s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
 
-    function iniciarContador(cfg) {
+function iniciarContador(cfg) {
       const el = document.getElementById("salary-counter");
       const note = document.getElementById("salary-note");
-      const sal = Number(cfg.salario_mensal_estimado || 0);
       const nVer = Number(cfg.numero_vereadores || 9);
+      const faixas = Array.isArray(cfg.historico_subsidio) && cfg.historico_subsidio.length
+        ? cfg.historico_subsidio
+        : (Number(cfg.salario_mensal_estimado || 0) > 0
+            ? [{ inicio: cfg.data_inicio_mandato || "2025-01-01", fim: "2099-12-31", valor_mensal: Number(cfg.salario_mensal_estimado) }]
+            : []);
 
-      if (sal <= 0) {
+      if (!faixas.length) {
         el.textContent = "Valor pendente de confirmação";
-        note.textContent = cfg.fonte_salario || "Preencha salario_mensal_estimado no cidade.json com o valor oficial da Resolução municipal.";
+        note.textContent = cfg.fonte_salario || "";
         return;
       }
 
-      const inicio = new Date((cfg.data_inicio_mandato || "2025-01-01") + "T00:00:00-03:00").getTime();
-      const porMs = (sal * nVer) / (30.4375 * 86400 * 1000);
-      note.textContent = `Estimativa baseada em ${nVer} subsídios de ${fmtBRL(sal)}/mês desde ${cfg.data_inicio_mandato}. Fonte: ${cfg.fonte_salario || "Lei municipal"}.`;
+      note.textContent = `Estimativa para ${nVer} vereadores: ${cfg.fonte_salario || "Lei municipal"}.`;
 
-      const tick = () => {
-        const elapsed = Math.max(0, Date.now() - inicio);
-        el.textContent = fmtBRL(elapsed * porMs);
+      const calcularTotal = (agoraMs) => {
+        let total = 0;
+        for (const f of faixas) {
+          const ini = new Date(f.inicio + "T00:00:00-03:00").getTime();
+          const fim = new Date(f.fim + "T23:59:59-03:00").getTime();
+          if (agoraMs <= ini) continue;
+          const ate = Math.min(agoraMs, fim);
+          const mesesPeriodo = f.fim.endsWith("-12-31") && f.inicio.endsWith("-01-01") && f.fim.slice(0,4) === f.inicio.slice(0,4)
+            ? 12 * ((ate - ini) / (fim - ini))
+            : ((ate - ini) / (30.4375 * 86400000));
+          total += mesesPeriodo * Number(f.valor_mensal) * nVer;
+        }
+        return total;
       };
+
+      const tick = () => { el.textContent = fmtBRL(calcularTotal(Date.now())); };
       tick();
       setInterval(tick, 1000);
     }
