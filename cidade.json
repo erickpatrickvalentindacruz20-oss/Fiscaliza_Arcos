@@ -1,0 +1,19 @@
+{
+  "nome_site": "Fiscaliza Arcos",
+  "subtitulo": "Raio-X independente da Câmara Municipal de Arcos-MG. Dados públicos lidos todos os dias direto do SAPL oficial.",
+  "cidade": "Arcos",
+  "estado": "MG",
+  "sapl_url": "https://sapl.arcos.mg.leg.br",
+  "portal_url": "https://www.arcos.mg.leg.br",
+  "endereco_camara": "Rua 25 de Dezembro, nº 760 - Centro, Arcos - MG, CEP 35598-028",
+  "telefone_camara": "(37) 3351-3422",
+  "email_camara": "contato@camaraarcos.mg.gov.br",
+  "horario_expediente": "Segunda a sexta-feira, das 12h às 18h",
+  "horario_reunioes": "Quatro primeiras segundas-feiras do mês, às 18h",
+  "data_inicio_mandato": "2025-01-01",
+  "numero_vereadores": 9,
+  "salario_mensal_estimado": 0.0,
+  "fonte_salario": "Confirme o valor exato na Resolução nº 901/2023 e na Resolução nº 916/2026 (ou via Portal da Transparência / LAI) e preencha aqui.",
+  "aviso_legal": "Projeto cidadão e independente, sem vínculo com a Câmara Municipal de Arcos, Prefeitura, partidos políticos ou Interlegis. Todos os números e documentos exibidos são públicos e vêm diretamente do sistema oficial (SAPL).",
+  "pausa_entre_requisicoes_seg": 0.8
+}

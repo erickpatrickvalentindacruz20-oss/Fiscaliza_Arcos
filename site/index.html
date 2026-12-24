@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiscaliza Arcos — Transparência da Câmara Municipal</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --yellow: #facc15;
+      --yellow-ink: #111827;
+      --dark: #0b0f19;
+      --blue: #2563eb;
+      --pink: #db2777;
+      --green: #059669;
+      --red: #dc2626;
+      --gray: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .topbar {
+      background: var(--yellow);
+      color: var(--yellow-ink);
+      padding: 20px 16px 28px;
+      border-bottom: 3px solid var(--dark);
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    .badge-live {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; border: 1.5px solid var(--dark);
+      padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--red); display: inline-block;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      line-height: 1.05;
+      margin: 14px 0 8px;
+      letter-spacing: -0.03em;
+    }
+    .subtitle { font-size: 1.02rem; max-width: 680px; margin: 0; font-weight: 500; }
+    main { padding: 20px 16px 64px; }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .card-dark {
+      background: var(--dark);
+      color: #f8fafc;
+      border-color: var(--dark);
+    }
+    .counter-label { font-size: 0.85rem; color: #cbd5e1; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .counter-value { font-size: clamp(1.9rem, 5.5vw, 2.8rem); font-weight: 800; color: var(--yellow); letter-spacing: -0.02em; }
+    .counter-note { font-size: 0.82rem; color: #94a3b8; margin-top: 6px; }
+    .kpi { border-radius: 14px; background: #f1f5f9; padding: 14px; }
+    .kpi strong { display: block; font-size: 1.7rem; line-height: 1.1; }
+    .kpi span { font-size: 0.84rem; color: var(--muted); font-weight: 600; }
+    .c-blue strong { color: var(--blue); }
+    .c-red strong { color: var(--red); }
+    .c-pink strong { color: var(--pink); }
+    .c-green strong { color: var(--green); }
+    .section-title { font-size: 1.35rem; margin: 28px 0 12px; letter-spacing: -0.02em; }
+    .search-box {
+      width: 100%; padding: 14px 16px; border-radius: 12px;
+      border: 2px solid var(--dark); font-size: 1rem; outline: none;
+    }
+    .search-box:focus { box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.45); }
+    .prop-bar {
+      display: flex; height: 28px; border-radius: 10px; overflow: hidden;
+      background: #e2e8f0; margin: 12px 0 16px; gap: 3px;
+    }
+    .seg { height: 100%; transition: width 0.3s ease; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px 18px; font-size: 0.92rem; }
+    .legend-item { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+    .swatch { width: 12px; height: 12px; border-radius: 4px; display: inline-block; }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .pill {
+      padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line);
+      background: #fff; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .pill.active { background: var(--dark); color: #fff; border-color: var(--dark); }
+    .proposta-item {
+      border-top: 1px solid var(--line); padding: 14px 0;
+    }
+    .proposta-item:first-child { border-top: none; }
+    .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 800;
+      padding: 3px 8px; border-radius: 6px; color: #fff; text-transform: uppercase;
+      margin-right: 6px;
+    }
+    .t-pedidos_bairros { background: var(--blue); }
+    .t-perguntas_cobrancas { background: var(--red); }
+    .t-propostas_lei { background: var(--green); }
+    .t-homenagens { background: var(--pink); }
+    .t-outros { background: var(--gray); }
+    .v-card { display: flex; flex-direction: column; gap: 10px; }
+    .v-head { display: flex; align-items: center; gap: 12px; }
+    .v-avatar {
+      width: 56px; height: 56px; border-radius: 14px; object-fit: cover;
+      background: #e2e8f0; flex-shrink: 0; border: 1.5px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: var(--muted);
+    }
+    .v-name { font-weight: 800; font-size: 1.05rem; margin: 0; }
+    .v-party { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
+    .strip { display: flex; flex-wrap: wrap; gap: 3px; }
+    .tick { width: 7px; height: 18px; border-radius: 3px; }
+    .tick.ok { background: var(--ink); }
+    .tick.no { background: var(--red); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.88rem;
+      border: 1.5px solid var(--dark); background: var(--yellow); color: var(--dark);
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-outline { background: #fff; color: var(--dark); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff; max-width: 560px; width: 100%; border-radius: 18px;
+      padding: 22px; border: 2px solid var(--dark); max-height: 90vh; overflow-y: auto;
+    }
+    textarea.tpl {
+      width: 100%; min-height: 110px; padding: 10px; border-radius: 10px;
+      border: 1.5px solid var(--line); font-family: inherit; font-size: 0.9rem; margin: 8px 0;
+    }
+    .empty-state {
+      text-align: center; padding: 28px 16px; color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--line); padding: 24px 16px; font-size: 0.85rem; color: var(--muted);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="badge-live"><span class="dot"></span> <span id="status-live">Carregando dados oficiais...</span></div>
+      <h1 id="site-title">Fiscaliza Arcos</h1>
+      <p class="subtitle" id="site-subtitle">Raio-X da Câmara Municipal de Arcos-MG. Dados públicos lidos todo dia direto do SAPL oficial.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <div class="card card-dark">
+        <div class="counter-label">Subsídio estimado dos vereadores desde a posse</div>
+        <div class="counter-value" id="salary-counter">Aguardando valor oficial</div>
+        <div class="counter-note" id="salary-note"></div>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="kpi"><strong id="kpi-total">0</strong><span>propostas no mandato</span></div>
+        <div class="kpi c-blue"><strong id="kpi-bairros">0</strong><span>pedidos nos bairros</span></div>
+        <div class="kpi c-red"><strong id="kpi-cobrancas">0</strong><span>perguntas e cobranças</span></div>
+        <div class="kpi c-pink"><strong id="kpi-homenagens">0</strong><span>homenagens</span></div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Homenagem ou trabalho?</h2>
+    <section class="card">
+      <p style="margin-top:0;color:var(--muted);font-size:0.94rem;">Separação automática das propostas de vereadores entre títulos/moções e pedidos ou projetos que impactam a vida na cidade.</p>
+      <div class="prop-bar" id="prop-bar"></div>
+      <div class="legend" id="prop-legend"></div>
+    </section>
+
+    <h2 class="section-title">O que pediram para o seu bairro ou rua?</h2>
+    <section class="card">
+      <input type="text" id="search-input" class="search-box" placeholder="Digite seu bairro, rua, assunto (ex.: buraco, iluminação, escola) ou vereador..." />
+      <div class="filter-pills" id="filter-pills">
+        <button class="pill active" data-cat="todos">Todas</button>
+        <button class="pill" data-cat="pedidos_bairros">Pedidos nos bairros</button>
+        <button class="pill" data-cat="perguntas_cobrancas">Perguntas e cobranças</button>
+        <button class="pill" data-cat="propostas_lei">Propostas de lei</button>
+        <button class="pill" data-cat="homenagens">Homenagens</button>
+      </div>
+      <div id="propostas-list"></div>
+    </section>
+
+    <h2 class="section-title">Vereadores — presença e produção</h2>
+    <section class="grid grid-2" id="vereadores-grid"></section>
+
+    <h2 class="section-title">Como cobrar a Câmara de Arcos</h2>
+    <section class="card">
+      <p style="margin-top:0;"><strong>Não fique só na reclamação em grupo:</strong> registre oficialmente para gerar número de protocolo e prazo de resposta.</p>
+      <ul style="padding-left:18px;margin:0 0 14px;color:var(--muted);">
+        <li><strong>Reuniões ordinárias:</strong> <span id="info-reunioes">Quatro primeiras segundas-feiras do mês, às 18h</span></li>
+        <li><strong>Endereço:</strong> <span id="info-endereco">Rua 25 de Dezembro, nº 760 - Centro, Arcos - MG</span></li>
+        <li><strong>Telefone:</strong> <span id="info-telefone">(37) 3351-3422</span> · <strong>E-mail:</strong> <span id="info-email">contato@camaraarcos.mg.gov.br</span></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn" id="btn-sapl" target="_blank" rel="noopener">Abrir SAPL oficial</a>
+        <a class="btn btn-outline" id="btn-portal" target="_blank" rel="noopener">Portal e Ouvidoria</a>
+        <button class="btn btn-outline" onclick="abrirModalLAI()">Modelo de pedido LAI</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p id="aviso-legal" style="margin:0 0 8px;"></p>
+      <p style="margin:0;">Dica de uso cidadão: cada proposta e cada vereador têm link direto para o documento oficial no SAPL da Câmara.</p>
+    </div>
+  </footer>
+
+  <!-- Modal Como Cobrar -->
+  <div class="modal-backdrop" id="modal-cobrar">
+    <div class="modal">
+      <h3 id="modal-title" style="margin-top:0;">Como cobrar</h3>
+      <p id="modal-desc" style="color:var(--muted);font-size:0.92rem;margin-top:0;"></p>
+      <div id="modal-links" class="btn-row" style="margin-bottom:12px;"></div>
+      <label style="font-size:0.85rem;font-weight:700;">Mensagem pronta para copiar (e-mail, ouvidoria ou rede social):</label>
+      <textarea class="tpl" id="modal-tpl" readonly></textarea>
+      <div class="btn-row">
+        <button class="btn" onclick="copiarMensagem()">Copiar mensagem</button>
+        <button class="btn btn-outline" onclick="fecharModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CAT_LABELS = {
+      pedidos_bairros: { label: "Pedidos nos bairros", color: "#2563eb" },
+      perguntas_cobrancas: { label: "Perguntas e cobranças", color: "#dc2626" },
+      propostas_lei: { label: "Propostas de lei", color: "#059669" },
+      homenagens: { label: "Homenagens", color: "#db2777" },
+      outros: { label: "Outros", color: "#64748b" },
+    };
+
+    let DADOS = null;
+    let filtroCat = "todos";
+
+    function fmtBRL(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function escapeHtml(s) {
+      return (s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function iniciarContador(cfg) {
+      const el = document.getElementById("salary-counter");
+      const note = document.getElementById("salary-note");
+      const sal = Number(cfg.salario_mensal_estimado || 0);
+      const nVer = Number(cfg.numero_vereadores || 9);
+
+      if (sal <= 0) {
+        el.textContent = "Valor pendente de confirmação";
+        note.textContent = cfg.fonte_salario || "Preencha salario_mensal_estimado no cidade.json com o valor oficial da Resolução municipal.";
+        return;
+      }
+
+      const inicio = new Date((cfg.data_inicio_mandato || "2025-01-01") + "T00:00:00-03:00").getTime();
+      const porMs = (sal * nVer) / (30.4375 * 86400 * 1000);
+      note.textContent = `Estimativa baseada em ${nVer} subsídios de ${fmtBRL(sal)}/mês desde ${cfg.data_inicio_mandato}. Fonte: ${cfg.fonte_salario || "Lei municipal"}.`;
+
+      const tick = () => {
+        const elapsed = Math.max(0, Date.now() - inicio);
+        el.textContent = fmtBRL(elapsed * porMs);
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function renderProporcao(cats, total) {
+      const bar = document.getElementById("prop-bar");
+      const legend = document.getElementById("prop-legend");
+      bar.innerHTML = "";
+      legend.innerHTML = "";
+      Object.entries(CAT_LABELS).forEach(([k, info]) => {
+        const qtd = cats[k] || 0;
+        if (total > 0 && qtd > 0) {
+          const seg = document.createElement("div");
+          seg.className = "seg";
+          seg.style.width = ((qtd / total) * 100).toFixed(2) + "%";
+          seg.style.background = info.color;
+          seg.title = `${info.label}: ${qtd}`;
+          bar.appendChild(seg);
+        }
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `<span class="swatch" style="background:${info.color}"></span>${info.label}: <span>${qtd}</span>`;
+        legend.appendChild(item);
+      });
+    }
+
+    function renderPropostas() {
+      const wrap = document.getElementById("propostas-list");
+      const q = (document.getElementById("search-input").value || "").toLowerCase().trim();
+      const lista = (DADOS.propostas || []).filter(p => {
+        if (filtroCat !== "todos" && p.categoria !== filtroCat) return false;
+        if (!q) return true;
+        const hay = `${p.numero} ${p.ementa} ${(p.autores || []).join(" ")} ${(p.bairros || []).join(" ")}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (!lista.length) {
+        wrap.innerHTML = `<div class="empty-state">${(DADOS.propostas || []).length === 0 ? "Ainda aguardando a primeira execução do robô no GitHub Actions." : "Nenhuma proposta encontrada para essa busca."}</div>`;
+        return;
+      }
+
+      wrap.innerHTML = lista.slice(0, 60).map(p => {
+        const info = CAT_LABELS[p.categoria] || CAT_LABELS.outros;
+        const docLink = p.link_pdf || p.link_oficial;
+        return `
+          <div class="proposta-item">
+            <div style="margin-bottom:6px;">
+              <span class="tag t-${p.categoria}">${info.label}</span>
+              <strong style="font-size:0.9rem;">${escapeHtml(p.numero)}</strong>
+              <span style="color:var(--muted);font-size:0.82rem;">· ${escapeHtml(p.data || "")}</span>
+            </div>
+            <div style="font-size:0.96rem;margin-bottom:6px;">${escapeHtml(p.ementa)}</div>
+            <div style="font-size:0.84rem;color:var(--muted);">
+              Autor(es): <strong>${escapeHtml((p.autores || []).join(", ") || "Não informado")}</strong>
+              · <a href="${escapeHtml(p.link_oficial)}" target="_blank" rel="noopener" style="text-decoration:underline;">Ver no SAPL</a>
+              ${p.link_pdf ? ` · <a href="${escapeHtml(docLink)}" target="_blank" rel="noopener" style="text-decoration:underline;">Abrir PDF</a>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+      if (lista.length > 60) {
+        wrap.innerHTML += `<p style="font-size:0.84rem;color:var(--muted);text-align:center;">Mostrando as 60 mais recentes de ${lista.length} encontradas. Refine a busca para filtrar mais.</p>`;
+      }
+    }
+
+    function renderVereadores() {
+      const grid = document.getElementById("vereadores-grid");
+      const lista = DADOS.vereadores || [];
+      if (!lista.length) {
+        grid.innerHTML = `<div class="card empty-state" style="grid-column:1/-1;">Assim que o robô rodar pela primeira vez no GitHub Actions, os crachás dos 9 vereadores aparecerão aqui automaticamente.</div>`;
+        return;
+      }
+
+      grid.innerHTML = lista.map(v => {
+        const totalS = (v.presencas || 0) + (v.ausencias || 0);
+        const pct = totalS > 0 ? Math.round((v.presencas / totalS) * 100) : null;
+        const iniciais = (v.nome || "V").split(" ").slice(0,2).map(w => w[0]).join("").toUpperCase();
+        const avatar = v.foto
+          ? `<img class="v-avatar" src="${escapeHtml(v.foto)}" alt="${escapeHtml(v.nome)}" onerror="this.style.display='none'" />`
+          : `<div class="v-avatar">${escapeHtml(iniciais)}</div>`;
+        const ticks = (v.historico_sessoes || []).slice(-24).map(h =>
+          `<span class="tick ${h.presente ? "ok" : "no"}" title="${escapeHtml(h.data || "")} — ${h.presente ? "Presente" : "Ausente"}"></span>`
+        ).join("");
+        const c = v.contagem || {};
+        return `
+          <div class="card v-card">
+            <div class="v-head">
+              ${avatar}
+              <div>
+                <p class="v-name">${escapeHtml(v.nome)}</p>
+                <div class="v-party">${escapeHtml(v.partido)} · ${totalS > 0 ? `${v.presencas}/${totalS} sessões (${pct}%)` : "presença não publicada"}</div>
+              </div>
+            </div>
+            ${ticks ? `<div class="strip">${ticks}</div>` : ""}
+            <div style="font-size:0.86rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;">
+              <span>🟦 Bairros: <strong>${c.pedidos_bairros || 0}</strong></span>
+              <span>🟥 Cobranças: <strong>${c.perguntas_cobrancas || 0}</strong></span>
+              <span>🟩 Leis: <strong>${c.propostas_lei || 0}</strong></span>
+              <span>🟪 Homenagens: <strong>${c.homenagens || 0}</strong></span>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-outline" href="${escapeHtml(v.link_oficial)}" target="_blank" rel="noopener">Ficha no SAPL</a>
+              <button class="btn" onclick="abrirModalVereador(${v.id})">Como cobrar</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function abrirModalVereador(id) {
+      const v = (DADOS.vereadores || []).find(x => x.id === id);
+      if (!v) return;
+      document.getElementById("modal-title").textContent = `Como cobrar: ${v.nome} (${v.partido})`;
+      document.getElementById("modal-desc").textContent = `Canais oficiais registrados na Câmara Municipal de Arcos. Prefira sempre e-mail ou ouvidoria para gerar protocolo.`;
+      document.getElementById("modal-links").innerHTML = `
+        ${v.email ? `<a class="btn btn-outline" href="mailto:${escapeHtml(v.email)}">Enviar e-mail</a>` : ""}
+        <a class="btn btn-outline" href="${escapeHtml(v.link_oficial)}" target="_blank" rel="noopener">Perfil no SAPL</a>
+      `;
+      document.getElementById("modal-tpl").value =
+`Olá, vereador(a) ${v.nome}.
+
+Sou morador(a) do bairro [SEU BAIRRO], em Arcos-MG, e acompanho o trabalho da Câmara pelo SAPL oficial.
+
+Gostaria de pedir atenção e fiscalização para o seguinte problema: [DESCREVA O PROBLEMA E A RUA].
+
+O(a) senhor(a) pode protocolar um pedido de informação ou indicação e informar o número do documento no SAPL para acompanharmos?
+
+Agradeço pela atenção e aguardo retorno.`;
+      document.getElementById("modal-cobrar").classList.add("open");
+    }
+
+    function abrirModalLAI() {
+      document.getElementById("modal-title").textContent = "Pedido pela Lei de Acesso à Informação (LAI)";
+      document.getElementById("modal-desc").textContent = "A Lei 12.527/2011 dá prazo de até 20 dias (prorrogáveis por mais 10) para a Câmara responder. Envie pelo Portal/Ouvidoria ou e-mail oficial.";
+      document.getElementById("modal-links").innerHTML = `
+        <a class="btn btn-outline" href="mailto:${escapeHtml(DADOS.config.email_camara || "")}">E-mail da Câmara</a>
+        <a class="btn btn-outline" href="${escapeHtml(DADOS.config.portal_url || "")}" target="_blank" rel="noopener">Portal da Câmara</a>
+      `;
+      document.getElementById("modal-tpl").value =
+`À Ouvidoria / e-SIC da Câmara Municipal de Arcos-MG,
+
+Com base na Lei Federal nº 12.527/2011 (Lei de Acesso à Informação), solicito em formato aberto (CSV ou planilha) ou PDF pesquisável:
+
+1. O valor mensal bruto e líquido vigente do subsídio dos vereadores e do Presidente da Câmara, indicando a norma que o atualizou (ex.: Resolução nº 901/2023 e Resolução nº 916/2026);
+2. A lista de diárias, ressarcimentos e verbas de gabinete pagas por parlamentar desde 01/01/2025;
+3. As atas e listas de presença (com indicação de faltas justificadas e não justificadas) das sessões ordinárias e extraordinárias desde 01/01/2025.
+
+Atenciosamente,
+[SEU NOME COMPLETO]
+[SEU E-MAIL]`;
+      document.getElementById("modal-cobrar").classList.add("open");
+    }
+
+    function fecharModal() {
+      document.getElementById("modal-cobrar").classList.remove("open");
+    }
+
+    function copiarMensagem() {
+      const ta = document.getElementById("modal-tpl");
+      ta.select();
+      navigator.clipboard.writeText(ta.value).catch(() => document.execCommand("copy"));
+    }
+
+    async function init() {
+      const resp = await fetch("dados.json?v=" + Date.now());
+      DADOS = await resp.json();
+      const cfg = DADOS.config || {};
+      const res = DADOS.resumo || {};
+
+      document.getElementById("site-title").textContent = cfg.nome_site || "Fiscaliza Arcos";
+      document.getElementById("site-subtitle").textContent = cfg.subtitulo || "";
+      document.getElementById("status-live").textContent = `Dados conferidos: ${DADOS.atualizado_em || "—"}`;
+      document.getElementById("aviso-legal").textContent = cfg.aviso_legal || "";
+      document.getElementById("info-reunioes").textContent = cfg.horario_reunioes || "";
+      document.getElementById("info-endereco").textContent = cfg.endereco_camara || "";
+      document.getElementById("info-telefone").textContent = cfg.telefone_camara || "";
+      document.getElementById("info-email").textContent = cfg.email_camara || "";
+      document.getElementById("btn-sapl").href = cfg.sapl_url || "#";
+      document.getElementById("btn-portal").href = cfg.portal_url || "#";
+
+      document.getElementById("kpi-total").textContent = res.total_propostas || 0;
+      document.getElementById("kpi-bairros").textContent = (res.categorias && res.categorias.pedidos_bairros) || 0;
+      document.getElementById("kpi-cobrancas").textContent = (res.categorias && res.categorias.perguntas_cobrancas) || 0;
+      document.getElementById("kpi-homenagens").textContent = (res.categorias && res.categorias.homenagens) || 0;
+
+      iniciarContador(cfg);
+      renderProporcao(res.categorias || {}, res.total_propostas || 0);
+      renderPropostas();
+      renderVereadores();
+
+      document.getElementById("search-input").addEventListener("input", renderPropostas);
+      document.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".pill").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          filtroCat = btn.dataset.cat;
+          renderPropostas();
+        });
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
