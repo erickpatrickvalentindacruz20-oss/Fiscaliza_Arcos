@@ -1,1 +1,51 @@
+name: Atualizar Fiscaliza Arcos
 
+on:
+  schedule:
+    # Roda todo dia às 05:17 e às 14:43 (horário de Brasília)
+    - cron: "17 8 * * *"
+    - cron: "43 17 * * *"
+  workflow_dispatch:
+    inputs:
+      aceitar_queda:
+        description: "Aceitar queda grande no número de registros?"
+        required: false
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependências
+        run: pip install requests
+
+      - name: Executar robô no SAPL de Arcos
+        env:
+          ACEITAR_QUEDA: ${{ inputs.aceitar_queda || 'false' }}
+        run: python robo/coletar.py
+
+      - name: Salvar dados atualizados no GitHub
+        run: |
+          git config user.name "fiscaliza-arcos-bot"
+          git config user.email "bot@fiscalizaarcos.local"
+          git add site/dados.json
+          if git diff --cached --quiet; then
+            echo "Sem alterações nos dados."
+          else
+            git commit -m "chore: atualiza dados do SAPL Arcos"
+            git push
+          fi
