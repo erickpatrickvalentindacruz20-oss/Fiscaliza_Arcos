@@ -18,12 +18,21 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: fiscaliza-arcos-atualizacao
+  cancel-in-progress: false
+
 jobs:
   coletar:
     runs-on: ubuntu-latest
     steps:
       - name: Baixar repositório
         uses: actions/checkout@v4
+
+      - name: Sincronizar com a versão mais recente
+        run: |
+          git fetch origin main --depth=1
+          git reset --hard origin/main
 
       - name: Configurar Python
         uses: actions/setup-python@v5
@@ -40,12 +49,28 @@ jobs:
 
       - name: Salvar dados atualizados no GitHub
         run: |
+          cp site/dados.json /tmp/fiscaliza-arcos-dados.json
           git config user.name "fiscaliza-arcos-bot"
           git config user.email "bot@fiscalizaarcos.local"
-          git add site/dados.json
-          if git diff --cached --quiet; then
-            echo "Sem alterações nos dados."
-          else
+
+          for tentativa in 1 2 3 4 5; do
+            git fetch origin main --depth=1
+            git switch -C main origin/main
+            cp /tmp/fiscaliza-arcos-dados.json site/dados.json
+            git add site/dados.json
+
+            if git diff --cached --quiet; then
+              echo "Sem alterações nos dados."
+              exit 0
+            fi
+
             git commit -m "chore: atualiza dados do SAPL Arcos"
-            git push
-          fi
+            if git push origin main; then
+              exit 0
+            fi
+
+            echo "Push rejeitado na tentativa $tentativa; sincronizando novamente..."
+          done
+
+          echo "Não foi possível salvar os dados após 5 tentativas."
+          exit 1
