@@ -1,6 +1,6 @@
 {
-  "atualizado_em": "2026-12-27 18:36",
-  "ultima_sessao": "2026-12-14",
+  "atualizado_em": "2026-12-28 15:59",
+  "ultima_sessao": "2026-12-28",
   "config": {
     "nome_site": "Fiscaliza Arcos",
     "subtitulo": "Raio-X independente da Câmara Municipal de Arcos-MG. O que cada vereador propôs e fiscalizou desde a posse, atualizado todo dia direto do SAPL.",
@@ -36,7 +36,7 @@
   },
   "resumo": {
     "total_vereadores": 9,
-    "total_sessoes": 107,
+    "total_sessoes": 108,
     "total_propostas": 822,
     "categorias": {
       "pedidos_bairros": 193,
@@ -57,7 +57,7 @@
       "telefone": "(37) 3351 3422",
       "link_oficial": "https://sapl.arcos.mg.leg.br/parlamentar/36",
       "presencas": 86,
-      "ausencias": 20,
+      "ausencias": 21,
       "historico_sessoes": [
         {
           "data": "2025-01-01",
@@ -588,6 +588,11 @@
           "data": "2026-12-14",
           "presente": false,
           "sessao_id": 204
+        },
+        {
+          "data": "2026-12-28",
+          "presente": false,
+          "sessao_id": 205
         }
       ],
       "contagem": {
@@ -608,7 +613,7 @@
       "email": "ver.alexribeiro@camaraarcos.mg.gov.br",
       "telefone": "(37) 3351 3422",
       "link_oficial": "https://sapl.arcos.mg.leg.br/parlamentar/39",
-      "presencas": 80,
+      "presencas": 81,
       "ausencias": 26,
       "historico_sessoes": [
         {
@@ -1140,6 +1145,11 @@
           "data": "2026-12-14",
           "presente": true,
           "sessao_id": 204
+        },
+        {
+          "data": "2026-12-28",
+          "presente": true,
+          "sessao_id": 205
         }
       ],
       "contagem": {
@@ -1161,7 +1171,7 @@
       "telefone": "(37) 3351 3422",
       "link_oficial": "https://sapl.arcos.mg.leg.br/parlamentar/38",
       "presencas": 95,
-      "ausencias": 11,
+      "ausencias": 12,
       "historico_sessoes": [
         {
           "data": "2025-01-01",
@@ -1390,7 +1400,7 @@
         },
         {
           "data": "2025-11-17",
-          "presente": true,
+          "presente": false,
           "sessao_id": 134
         },
         {
@@ -1560,7 +1570,7 @@
         },
         {
           "data": "2026-05-25",
-          "presente": true,
+          "presente": false,
           "sessao_id": 170
         },
         {
@@ -1685,13 +1695,18 @@
         },
         {
           "data": "2026-12-14",
-          "presente": false,
+          "presente": true,
           "sessao_id": 203
         },
         {
           "data": "2026-12-14",
           "presente": false,
           "sessao_id": 204
+        },
+        {
+          "data": "2026-12-28",
+          "presente": true,
+          "sessao_id": 205
         }
       ],
       "contagem": {
@@ -1712,8 +1727,8 @@
       "email": "ver.jaianesoares@camaraarcos.mg.gov.br",
       "telefone": "(37) 3351 3422",
       "link_oficial": "https://sapl.arcos.mg.leg.br/parlamentar/37",
-      "presencas": 90,
-      "ausencias": 16,
+      "presencas": 88,
+      "ausencias": 19,
       "historico_sessoes": [
         {
           "data": "2025-01-01",
@@ -1847,7 +1862,7 @@
         },
         {
           "data": "2025-06-30",
-          "presente": true,
+          "presente": false,
           "sessao_id": 115
         },
         {
@@ -1927,7 +1942,7 @@
         },
         {
           "data": "2025-10-30",
-          "presente": false,
+          "presente": true,
           "sessao_id": 131
         },
         {
@@ -1937,7 +1952,7 @@
         },
         {
           "data": "2025-11-10",
-          "presente": true,
+          "presente": false,
           "sessao_id": 133
         },
         {
@@ -2057,7 +2072,7 @@
         },
         {
           "data": "2026-04-06",
-          "presente": true,
+          "presente": false,
           "sessao_id": 159
         },
         {
@@ -2244,6 +2259,11 @@
           "data": "2026-12-14",
           "presente": false,
           "sessao_id": 204
+        },
+        {
+          "data": "2026-12-28",
+          "presente": false,
+          "sessao_id": 205
         }
       ],
       "contagem": {
@@ -2264,12 +2284,12 @@
       "email": "",
       "telefone": "(37) 3351 3422",
       "link_oficial": "https://sapl.arcos.mg.leg.br/parlamentar/4",
-      "presencas": 104,
-      "ausencias": 2,
+      "presencas": 74,
+      "ausencias": 33,
       "historico_sessoes": [
         {
           "data": "2025-01-01",
-          "presente": false,
+          "presente": true,
           "sessao_id": 87
         },
         {
@@ -2289,7 +2309,7 @@
         },
         {
           "data": "2025-02-03",
-          "presente": true,
+          "presente": false,
           "sessao_id": 92
         },
         {
@@ -2344,12 +2364,12 @@
         },
         {
           "data": "2025-04-14",
-          "presente": true,
+          "presente": false,
           "sessao_id": 104
         },
         {
           "data": "2025-04-22",
-          "presente": true,
+          "presente": false,
           "sessao_id": 105
         },
         {
@@ -2414,37 +2434,37 @@
         },
         {
           "data": "2025-07-14",
-          "presente": true,
+          "presente": false,
           "sessao_id": 118
         },
         {
           "data": "2025-08-04",
-          "presente": true,
+          "presente": false,
           "sessao_id": 119
         },
         {
           "data": "2025-08-11",
-          "presente": true,
+          "presente": false,
           "sessao_id": 120
         },
         {
           "data": "2025-08-18",
-          "presente": true,
+          "presente": false,
           "sessao_id": 121
         },
         {
           "data": "2025-08-25",
-          "presente": true,
+          "presente": false,
           "sessao_id": 122
         },
         {
           "data": "2025-09-01",
-          "presente": true,
+          "presente": false,
           "sessao_id": 123
         },
         {
           "data": "2025-09-08",
-          "presente": true,
+          "presente": false,
           "sessao_id": 124
         },
         {
@@ -2474,22 +2494,22 @@
         },
         {
           "data": "2025-10-20",
-          "presente": true,
+          "presente": false,
           "sessao_id": 130
         },
         {
           "data": "2025-10-30",
-          "presente": true,
+          "presente": false,
           "sessao_id": 131
         },
         {
           "data": "2025-11-03",
-          "presente": true,
+          "presente": false,
           "sessao_id": 132
         },
         {
           "data": "2025-11-10",
-          "presente": true,
+          "presente": false,
           "sessao_id": 133
         },
         {
@@ -2524,12 +2544,12 @@
         },
         {
           "data": "2025-12-08",
-          "presente": true,
+          "presente": false,
           "sessao_id": 140
         },
         {
           "data": "2025-12-15",
-          "presente": true,
+          "presente": false,
           "sessao_id": 141
         },
         {
@@ -2559,12 +2579,12 @@
         },
         {
           "data": "2026-02-19",
-          "presente": true,
+          "presente": false,
           "sessao_id": 149
         },
         {
           "data": "2026-02-23",
-          "presente": true,
+          "presente": false,
           "sessao_id": 150
         },
         {
@@ -2574,12 +2594,12 @@
         },
         {
           "data": "2026-03-03",
-          "presente": true,
+          "presente": false,
           "sessao_id": 152
         },
         {
           "data": "2026-03-09",
-          "presente": true,
+          "presente": false,
           "sessao_id": 153
         },
         {
@@ -2594,12 +2614,12 @@
         },
         {
           "data": "2026-03-23",
-          "presente": true,
+          "presente": false,
           "sessao_id": 156
         },
         {
           "data": "2026-03-23",
-          "presente": true,
+          "presente": false,
           "sessao_id": 157
         },
         {
@@ -2619,12 +2639,12 @@
         },
         {
           "data": "2026-04-15",
-          "presente": true,
+          "presente": false,
           "sessao_id": 161
         },
         {
           "data": "2026-04-15",
-          "presente": true,
+          "presente": false,
           "sessao_id": 162
         },
         {
@@ -2649,7 +2669,7 @@
         },
         {
           "data": "2026-05-04",
-          "presente": true,
+          "presente": false,
           "sessao_id": 167
         },
         {
@@ -2694,27 +2714,27 @@
         },
         {
           "data": "2026-07-06",
-          "presente": true,
+          "presente": false,
           "sessao_id": 176
         },
         {
           "data": "2026-07-13",
-          "presente": true,
+          "presente": false,
           "sessao_id": 177
         },
         {
           "data": "2026-08-03",
-          "presente": true,
+          "presente": false,
           "sessao_id": 178
         },
         {
           "data": "2026-08-10",
-          "presente": true,
+          "presente": false,
           "sessao_id": 179
         },
         {
           "data": "2026-08-17",
-          "presente": true,
+          "presente": false,
           "sessao_id": 180
         },
         {
@@ -2759,7 +2779,7 @@
         },
         {
           "data": "2026-10-26",
-          "presente": true,
+          "presente": false,
           "sessao_id": 190
         },
         {
@@ -2774,7 +2794,7 @@
         },
         {
           "data": "2026-11-23",
-          "presente": true,
+          "presente": false,
           "sessao_id": 193
         },
         {
@@ -2796,6 +2816,11 @@
           "data": "2026-12-14",
           "presente": true,
           "sessao_id": 204
+        },
+        {
+          "data": "2026-12-28",
+          "presente": true,
+          "sessao_id": 205
         }
       ],
       "contagem": {
@@ -2816,7 +2841,7 @@
       "email": "ver.katiamateus@camaraarcos.mg.gov.br",
       "telefone": "(37) 3351 3422",
       "link_oficial": "https://sapl.arcos.mg.leg.br/parlamentar/6",
-      "presencas": 98,
+      "presencas": 99,
       "ausencias": 8,
       "historico_sessoes": [
         {
@@ -3348,6 +3373,11 @@
           "data": "2026-12-14",
           "presente": true,
           "sessao_id": 204
+        },
+        {
+          "data": "2026-12-28",
+          "presente": true,
+          "sessao_id": 205
         }
       ],
       "contagem": {
@@ -3368,7 +3398,7 @@
       "email": "ver.lesliecosta@camaraarcos.mg.gov.br",
       "telefone": "(37) 3351 3422",
       "link_oficial": "https://sapl.arcos.mg.leg.br/parlamentar/40",
-      "presencas": 106,
+      "presencas": 107,
       "ausencias": 0,
       "historico_sessoes": [
         {
@@ -3900,6 +3930,11 @@
           "data": "2026-12-14",
           "presente": true,
           "sessao_id": 204
+        },
+        {
+          "data": "2026-12-28",
+          "presente": true,
+          "sessao_id": 205
         }
       ],
       "contagem": {
@@ -3920,7 +3955,7 @@
       "email": "ver.orlandoferreira@camaraarcos.mg.gov.br",
       "telefone": "(37) 3351 3422",
       "link_oficial": "https://sapl.arcos.mg.leg.br/parlamentar/35",
-      "presencas": 104,
+      "presencas": 105,
       "ausencias": 2,
       "historico_sessoes": [
         {
@@ -4452,6 +4487,11 @@
           "data": "2026-12-14",
           "presente": true,
           "sessao_id": 204
+        },
+        {
+          "data": "2026-12-28",
+          "presente": true,
+          "sessao_id": 205
         }
       ],
       "contagem": {
@@ -4472,7 +4512,7 @@
       "email": "ver.hernanedias@camaraarcos.mg.gov.br",
       "telefone": "(37) 3351 3422",
       "link_oficial": "https://sapl.arcos.mg.leg.br/parlamentar/34",
-      "presencas": 106,
+      "presencas": 107,
       "ausencias": 0,
       "historico_sessoes": [
         {
@@ -5004,6 +5044,11 @@
           "data": "2026-12-14",
           "presente": true,
           "sessao_id": 204
+        },
+        {
+          "data": "2026-12-28",
+          "presente": true,
+          "sessao_id": 205
         }
       ],
       "contagem": {
